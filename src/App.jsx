@@ -14,6 +14,7 @@ import FarmPage from './pages/FarmPage';
 import OrdersPage from './pages/OrdersPage';
 import ProfilePage from './pages/ProfilePage';
 import AboutUs from './components/home/AboutUs';
+import { waLink, WHATSAPP_ICON_PATH } from './constants/config';
 
 const PAGES = {
   home: ShopPage,
@@ -96,6 +97,26 @@ const FOLIAGE = [
   { x: 308, y: 212, r: 105, s: 2.8, c: '#6CC57A' }
 ];
 
+function WhatsAppButton() {
+  return (
+    <a
+      href={waLink('Hi Verdant Greens! I have a question about your microgreens & sprout bowls.')}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with us on WhatsApp"
+      className="group fixed bottom-6 left-4 z-40 flex h-12 items-center gap-0 rounded-full bg-[#25D366] pl-3 pr-3 text-white shadow-[0_12px_28px_-8px_rgba(37,211,102,0.7)] transition-all duration-300 hover:gap-2 hover:pr-4 hover:shadow-[0_16px_34px_-8px_rgba(37,211,102,0.85)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 sm:left-6"
+    >
+      <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366]/30 [animation-duration:2.5s]" aria-hidden="true" />
+      <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0 fill-current" aria-hidden="true">
+        <path d={WHATSAPP_ICON_PATH} />
+      </svg>
+      <span className="max-w-0 overflow-hidden whitespace-nowrap text-xs font-bold opacity-0 transition-all duration-300 group-hover:max-w-[8rem] group-hover:opacity-100 group-focus-visible:max-w-[8rem] group-focus-visible:opacity-100">
+        Chat with us
+      </span>
+    </a>
+  );
+}
+
 function ScrollToTopButton() {
   const [visible, setVisible] = useState(false);
 
@@ -123,13 +144,15 @@ function ScrollToTopButton() {
 }
 
 function AppShell() {
-  const { activeTab, apiError } = useStore();
+  const { activeTab, setActiveTab, apiError } = useStore();
   const Page = PAGES[activeTab] || ShopPage;
 
   const firstRender = useRef(true);
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
+      // Start on Home (the store's default tab is 'shop')
+      if (activeTab === 'shop') setActiveTab('home');
       return undefined;
     }
     if (activeTab === 'shop') {
@@ -272,6 +295,7 @@ function AppShell() {
       <LoginModal />
       <CartDrawer />
       <CheckoutSuccessModal />
+      <WhatsAppButton />
       <ScrollToTopButton />
     </div>
   );
