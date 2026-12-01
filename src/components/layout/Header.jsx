@@ -16,7 +16,6 @@ import {
 import { useStore } from '../../context/StoreContext';
 import { useClickOutside } from '../../hooks/useClickOutside';
 import { FREE_SHIPPING_THRESHOLD, LOCALITIES, TABS } from '../../constants/config';
-import logo from '../../../public/logo.svg';
 
 function ProfileMenu() {
   const { profile, orders, setActiveTab, setIsLoginOpen, signOut } = useStore();
@@ -42,7 +41,7 @@ function ProfileMenu() {
         aria-expanded={open}
         aria-label="Account menu"
         title={name}
-        className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EAF5EC] sm:h-9 sm:w-9 text-xs font-bold text-[#153B2B] ring-1 ring-[#CFE6D4] transition hover:ring-2 hover:ring-[#2C6E49]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49]"
+        className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/80 bg-[#E3F0E1]/85 text-xs font-bold text-[#1E462A] ring-1 ring-[#153B2B]/10 backdrop-blur-md transition hover:ring-2 hover:ring-[#2C6E49]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49] sm:h-9 sm:w-9"
       >
         {initial}
         <span className="absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white ring-1 ring-[#CFE6D4]">
@@ -57,16 +56,16 @@ function ProfileMenu() {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 z-50 mt-3 w-64 overflow-hidden rounded-3xl border border-[#E2EAE4] bg-white py-2 shadow-[0_24px_60px_-16px_rgba(21,59,43,0.35)]"
+          className="absolute right-0 z-50 mt-3 w-64 overflow-hidden rounded-3xl border border-white/85 bg-white/85 py-2 shadow-[0_24px_60px_-16px_rgba(21,59,43,0.3)] ring-1 ring-[#153B2B]/10 backdrop-blur-xl"
         >
-          <div className="mb-1 flex items-center gap-3 border-b border-[#F0F4F1] px-4 pb-3 pt-2">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#153B2B] text-sm font-bold text-[#98E59E]">
+          <div className="mb-1 flex items-center gap-3 border-b border-[#153B2B]/10 px-4 pb-3 pt-2">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1E462A] text-sm font-bold text-[#98E59E]">
               {initial}
             </span>
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold text-[#152A1B]">{profile.name}</p>
-              <p className="truncate text-[11px] text-[#7A8C7E]">{profile.email}</p>
-              <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#EAF5EC] px-2 py-0.5 text-[10px] font-semibold text-[#2C6E49]">
+              <p className="truncate text-sm font-bold text-[#17211A]">{profile.name}</p>
+              <p className="truncate text-[11px] text-[#5C6C60]">{profile.email}</p>
+              <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#E3F0E1] px-2 py-0.5 text-[10px] font-semibold text-[#285935]">
                 <Shield size={10} aria-hidden="true" />
                 <span>{profile.memberTier}</span>
               </div>
@@ -78,9 +77,9 @@ function ProfileMenu() {
               type="button"
               role="menuitem"
               onClick={() => go('profile')}
-              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[#152A1B] transition hover:bg-[#F4F7F5]"
+              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[#17211A] transition hover:bg-white/80"
             >
-              <User size={15} className="text-[#2C6E49]" aria-hidden="true" />
+              <User size={15} className="text-[#285935]" aria-hidden="true" />
               <span>Profile &amp; Address</span>
             </button>
 
@@ -88,18 +87,18 @@ function ProfileMenu() {
               type="button"
               role="menuitem"
               onClick={() => go('orders')}
-              className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[#152A1B] transition hover:bg-[#F4F7F5]"
+              className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[#17211A] transition hover:bg-white/80"
             >
               <span className="flex items-center gap-2.5">
-                <Package size={15} className="text-[#2C6E49]" aria-hidden="true" />
+                <Package size={15} className="text-[#285935]" aria-hidden="true" />
                 <span>Orders Dashboard</span>
               </span>
-              <span className="rounded-full bg-[#EAF5EC] px-1.5 py-0.5 text-[10px] font-bold text-[#2C6E49]">
+              <span className="rounded-full bg-[#E3F0E1] px-1.5 py-0.5 text-[10px] font-bold text-[#285935]">
                 {orders.orders.length}
               </span>
             </button>
 
-            <div className="my-1 border-t border-[#F0F4F1]" />
+            <div className="my-1 border-t border-[#153B2B]/10" />
 
             <button
               type="button"
@@ -108,7 +107,7 @@ function ProfileMenu() {
                 setIsLoginOpen(true);
                 setOpen(false);
               }}
-              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left font-bold text-[#2C6E49] transition hover:bg-[#F4F7F5]"
+              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left font-bold text-[#1E462A] transition hover:bg-white/80"
             >
               <LogIn size={15} aria-hidden="true" />
               <span>Login / Signup</span>
@@ -121,7 +120,7 @@ function ProfileMenu() {
                 signOut();
                 go('shop');
               }}
-              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left font-semibold text-red-600 transition hover:bg-red-50"
+              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left font-semibold text-red-600 transition hover:bg-red-50/80"
             >
               <LogOut size={15} aria-hidden="true" />
               <span>Log Out</span>
@@ -136,7 +135,7 @@ function ProfileMenu() {
 function HubSelect({ value, onChange, className = '', variant = 'pill' }) {
   if (variant === 'strip') {
     return (
-      <label className={`inline-flex items-center gap-1.5 text-[11px] font-medium text-white/80 ${className}`}>
+      <label className={`inline-flex items-center gap-1.5 text-[11px] font-medium text-white/85 ${className}`}>
         <MapPin size={12} className="shrink-0 text-[#98E59E]" aria-hidden="true" />
         <span>Delivering to</span>
         <select
@@ -157,9 +156,9 @@ function HubSelect({ value, onChange, className = '', variant = 'pill' }) {
 
   return (
     <label
-      className={`flex h-10 items-center gap-1.5 rounded-full bg-[#EAF5EC] px-3 text-xs font-semibold text-[#153B2B] transition focus-within:ring-2 focus-within:ring-[#2C6E49] ${className}`}
+      className={`flex h-10 items-center gap-1.5 rounded-full border border-white/80 bg-[#E3F0E1]/80 px-3 text-xs font-semibold text-[#1E462A] backdrop-blur-md transition focus-within:ring-2 focus-within:ring-[#2C6E49] ${className}`}
     >
-      <MapPin size={14} className="shrink-0 text-[#2C6E49]" aria-hidden="true" />
+      <MapPin size={14} className="shrink-0 text-[#285935]" aria-hidden="true" />
       <span className="sr-only">Delivery hub</span>
       <select
         value={value}
@@ -183,7 +182,7 @@ function SearchField({ value, onChange, onClear, autoFocus = false, className = 
       <Search
         size={15}
         aria-hidden="true"
-        className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7A8C7E]"
+        className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5C6C60]"
       />
       <input
         type="text"
@@ -192,14 +191,14 @@ function SearchField({ value, onChange, onClear, autoFocus = false, className = 
         onChange={onChange}
         placeholder="Search Sprouts, Bowls..."
         aria-label="Search products"
-        className="h-10 w-full rounded-full border border-transparent bg-[#F1F6F2] pl-10 pr-9 text-sm text-[#152A1B] placeholder-[#8A9B8E] transition focus:border-[#2C6E49] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#2C6E49]/10"
+        className="h-10 w-full rounded-full border border-white/80 bg-white/75 pl-10 pr-9 text-sm text-[#17211A] placeholder-[#7D8F82] backdrop-blur-md transition focus:border-[#1E462A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#1E462A]/10"
       />
       {value && (
         <button
           type="button"
           onClick={onClear}
           aria-label="Clear search"
-          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-[#7A8C7E] hover:text-[#152A1B]"
+          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-[#5C6C60] hover:text-[#17211A]"
         >
           <X size={15} aria-hidden="true" />
         </button>
@@ -221,11 +220,11 @@ export default function Header() {
     orders
   } = useStore();
 
+  const topRef = useRef(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  // Cart total (uses whichever total field your store exposes)
   const amount = [totals.total, totals.grandTotal, totals.subtotal].find((n) => typeof n === 'number');
 
   useEffect(() => {
@@ -247,9 +246,21 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen, searchOpen]);
 
+  const isTabActive = (tabId) => {
+    if (tabId === 'home') return activeTab === 'home' || activeTab === 'shop';
+    return activeTab === tabId;
+  };
+
   const goTab = (id) => {
     setActiveTab(id);
     setMenuOpen(false);
+  };
+
+  const handleBrandClick = () => {
+    setActiveTab('home');
+    setMenuOpen(false);
+    topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSearch = (e) => {
@@ -261,9 +272,9 @@ export default function Header() {
 
   return (
     <>
-      <div className="bg-[#0F2D20] px-4 py-1.5 text-[11px] font-medium text-white/85">
+      <div ref={topRef} className="bg-[#133A29]/95 px-4 py-1.5 text-[11px] font-medium text-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[100rem] items-center justify-center md:grid md:grid-cols-3">
-          <p className="hidden text-left text-white/70 md:block">
+          <p className="hidden text-left text-white/75 md:block">
             Free delivery above <span className="font-bold text-[#98E59E]">₹{FREE_SHIPPING_THRESHOLD}</span>
           </p>
           <span className="inline-flex items-center justify-center gap-2 text-center">
@@ -282,10 +293,10 @@ export default function Header() {
       <header className="pointer-events-none sticky top-0 z-40 px-3 pt-3 sm:px-6">
         <div className="relative mx-auto max-w-[100rem]">
           <div
-            className={`pointer-events-auto relative grid grid-cols-[auto_1fr_auto] items-center gap-2 rounded-full border border-[#E2EAE4] bg-white/90 px-2.5 backdrop-blur-2xl transition-all duration-300 sm:px-3 min-[1500px]:flex min-[1500px]:justify-between ${
+            className={`pointer-events-auto relative grid grid-cols-[auto_1fr_auto] items-center gap-2 rounded-full border border-white/80 px-2.5 ring-1 ring-[#153B2B]/10 backdrop-blur-xl transition-all duration-300 sm:px-3 min-[1500px]:flex min-[1500px]:justify-between ${
               scrolled
-                ? 'h-16 shadow-[0_12px_32px_-12px_rgba(21,59,43,0.35)]'
-                : 'h-[72px] shadow-[0_4px_16px_-8px_rgba(21,59,43,0.2)]'
+                ? 'h-16 bg-white/80 shadow-[0_14px_36px_-14px_rgba(15,45,32,0.28)]'
+                : 'h-[72px] bg-white/70 shadow-[0_8px_24px_-12px_rgba(15,45,32,0.18)]'
             }`}
           >
             {/* Left: menu button / tabs */}
@@ -298,27 +309,27 @@ export default function Header() {
                 }}
                 aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={menuOpen}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#153B2B] transition hover:bg-[#F1F6F2] min-[1500px]:hidden"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#1E462A] transition hover:bg-white/80 min-[1500px]:hidden"
               >
                 {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
               </button>
 
               <nav
                 aria-label="Main"
-                className="hidden items-center gap-1 rounded-full bg-[#F1F6F2] p-1 min-[1500px]:flex"
+                className="hidden items-center gap-1 rounded-full border border-white/75 bg-white/55 p-1 backdrop-blur-md min-[1500px]:flex"
               >
                 {TABS.map((tab) => {
-                  const active = activeTab === tab.id;
+                  const active = isTabActive(tab.id);
                   return (
                     <button
                       key={tab.id}
                       type="button"
-                      onClick={() => setActiveTab(tab.id)}
+                      onClick={() => goTab(tab.id)}
                       aria-current={active ? 'page' : undefined}
-                      className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49] ${
+                      className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E462A] ${
                         active
-                          ? 'bg-[#153B2B] text-white shadow-sm'
-                          : 'text-[#4B5F50] hover:bg-white hover:text-[#153B2B]'
+                          ? 'bg-[#1E462A] text-[#B8F5B1] shadow-xs ring-1 ring-[#98E59E]/40'
+                          : 'font-semibold text-[#4D5C51] hover:bg-white/85 hover:text-[#17211A]'
                       }`}
                     >
                       {tab.id === 'home' ? (
@@ -335,18 +346,18 @@ export default function Header() {
               </nav>
             </div>
 
-            {/* Center: logo + name */}
+            {/* Center: logo + name (scrolls to top header) */}
             <button
               type="button"
-              onClick={() => goTab('home')}
-              aria-label="Verdant Greens home"
-              className="flex min-w-0 select-none items-center justify-center gap-1.5 justify-self-center sm:gap-2 rounded-full py-1 pl-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49] min-[1500px]:absolute min-[1500px]:left-1/2 min-[1500px]:-translate-x-1/2"
+              onClick={handleBrandClick}
+              aria-label="Verdant Greens home, scroll to top"
+              className="flex min-w-0 select-none items-center justify-center gap-1.5 justify-self-center rounded-full py-1 pl-1 pr-2 sm:gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E462A] min-[1500px]:absolute min-[1500px]:left-1/2 min-[1500px]:-translate-x-1/2"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#153B2B] p-1.5 sm:h-12 sm:w-12 min-[1500px]:h-11 min-[1500px]:w-11 min-[1700px]:h-12 min-[1700px]:w-12 text-[#98E59E]">
-                <img src={logo} alt="" className="h-full w-full object-contain" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1E462A] p-1.5 text-[#98E59E] shadow-xs sm:h-12 sm:w-12 min-[1500px]:h-11 min-[1500px]:w-11 min-[1700px]:h-12 min-[1700px]:w-12">
+                <img src="/logo.svg" alt="" className="h-full w-full object-contain" />
               </span>
-              <span className="whitespace-nowrap font-serif text-base font-bold tracking-tight text-[#152A1B] sm:text-2xl min-[1500px]:text-xl min-[1700px]:text-2xl min-[1900px]:text-3xl">
-                Verdant<span className="text-[#2C6E49]">Greens</span>
+              <span className="whitespace-nowrap font-serif text-base font-bold tracking-tight text-[#17211A] sm:text-2xl min-[1500px]:text-xl min-[1700px]:text-2xl min-[1900px]:text-3xl">
+                Verdant<span className="text-[#285935]">Greens</span>
               </span>
             </button>
 
@@ -360,17 +371,16 @@ export default function Header() {
                 }}
                 aria-label="Toggle search"
                 aria-expanded={searchOpen}
-                className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#153B2B] transition hover:bg-[#F1F6F2] sm:flex"
+                className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/75 bg-white/60 text-[#1E462A] backdrop-blur-md transition hover:bg-white/90 sm:flex"
               >
                 {searchOpen ? <X size={18} aria-hidden="true" /> : <Search size={18} aria-hidden="true" />}
               </button>
 
-              {/* Cart: same 36px circle as search and avatar; shows the total on desktop */}
               <button
                 type="button"
                 onClick={() => setIsCartOpen(true)}
                 aria-label={`Open cart${totals.count > 0 ? `, ${totals.count} items` : ''}`}
-                className={`relative flex h-8 shrink-0 items-center justify-center gap-2 rounded-full bg-[#153B2B] sm:h-9 text-white transition hover:bg-[#0E291D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49] ${
+                className={`relative flex h-8 shrink-0 items-center justify-center gap-2 rounded-full bg-[#1E462A] text-white shadow-xs transition hover:bg-[#14321D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E462A] sm:h-9 ${
                   amount > 0 ? 'w-8 sm:w-9 min-[1500px]:w-auto min-[1500px]:px-3.5' : 'w-8 sm:w-9'
                 }`}
               >
@@ -391,7 +401,7 @@ export default function Header() {
 
           {/* Search panel */}
           {searchOpen && (
-            <div className="pointer-events-auto absolute inset-x-0 top-full mt-2 rounded-3xl border border-[#E2EAE4] bg-white p-3 shadow-[0_24px_60px_-16px_rgba(21,59,43,0.35)]">
+            <div className="pointer-events-auto absolute inset-x-0 top-full mt-2 rounded-3xl border border-white/85 bg-white/85 p-3 shadow-[0_24px_60px_-16px_rgba(21,59,43,0.28)] ring-1 ring-[#153B2B]/10 backdrop-blur-xl">
               <SearchField autoFocus value={searchQuery} onChange={handleSearch} onClear={clearSearch} />
             </div>
           )}
@@ -400,7 +410,7 @@ export default function Header() {
           {menuOpen && (
             <nav
               aria-label="Mobile"
-              className="pointer-events-auto absolute inset-x-0 top-full mt-2 rounded-3xl border border-[#E2EAE4] bg-white p-3 shadow-[0_24px_60px_-16px_rgba(21,59,43,0.35)] min-[1500px]:hidden"
+              className="pointer-events-auto absolute inset-x-0 top-full mt-2 rounded-3xl border border-white/85 bg-white/85 p-3 shadow-[0_24px_60px_-16px_rgba(21,59,43,0.28)] ring-1 ring-[#153B2B]/10 backdrop-blur-xl min-[1500px]:hidden"
             >
               <SearchField
                 className="mb-3 sm:hidden"
@@ -410,7 +420,7 @@ export default function Header() {
               />
               <ul className="space-y-1">
                 {TABS.map((tab) => {
-                  const active = activeTab === tab.id;
+                  const active = isTabActive(tab.id);
                   return (
                     <li key={tab.id}>
                       <button
@@ -418,7 +428,9 @@ export default function Header() {
                         onClick={() => goTab(tab.id)}
                         aria-current={active ? 'page' : undefined}
                         className={`flex w-full items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold transition ${
-                          active ? 'bg-[#153B2B] text-white' : 'text-[#3F5445] hover:bg-[#F1F6F2]'
+                          active
+                            ? 'bg-[#1E462A] text-[#B8F5B1] ring-1 ring-[#98E59E]/40'
+                            : 'text-[#4D5C51] hover:bg-white/80 hover:text-[#17211A]'
                         }`}
                       >
                         {tab.label}
@@ -431,20 +443,25 @@ export default function Header() {
                   <button
                     type="button"
                     onClick={() => goTab('orders')}
-                    className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold text-[#3F5445] hover:bg-[#F1F6F2]"
+                    aria-current={activeTab === 'orders' ? 'page' : undefined}
+                    className={`flex w-full items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold transition ${
+                      activeTab === 'orders'
+                        ? 'bg-[#1E462A] text-[#B8F5B1] ring-1 ring-[#98E59E]/40'
+                        : 'text-[#4D5C51] hover:bg-white/80 hover:text-[#17211A]'
+                    }`}
                   >
                     <span className="flex items-center gap-2">
-                      <Package size={16} className="text-[#2C6E49]" aria-hidden="true" />
+                      <Package size={16} className={activeTab === 'orders' ? 'text-[#98E59E]' : 'text-[#285935]'} aria-hidden="true" />
                       Orders
                     </span>
-                    <span className="rounded-full bg-[#EAF5EC] px-2 py-0.5 text-[11px] font-bold text-[#2C6E49]">
+                    <span className="rounded-full bg-[#E3F0E1] px-2 py-0.5 text-[11px] font-bold text-[#285935]">
                       {orders.orders.length}
                     </span>
                   </button>
                 </li>
               </ul>
-              <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#F0F4F1] pt-3">
-                <span className="text-xs font-semibold text-[#5C6E5F]">Delivering to</span>
+              <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#153B2B]/10 pt-3">
+                <span className="text-xs font-semibold text-[#5C6C60]">Delivering to</span>
                 <HubSelect value={selectedLocality} onChange={(e) => changeLocality(e.target.value)} />
               </div>
             </nav>

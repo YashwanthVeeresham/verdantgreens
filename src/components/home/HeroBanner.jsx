@@ -1,17 +1,59 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, ArrowRight, Plus, Sprout, Truck, Leaf, Droplets } from 'lucide-react';
+import { ArrowRight, Leaf, Sprout, Truck, HeartHandshake, Sparkles, Plus } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { getProductImage } from '../../utils/images';
 import { unsplash } from '../../utils/unsplash';
 import { PHOTO } from '../../data/products';
 
-const HERO_IMAGES = [PHOTO.A, PHOTO.B, PHOTO.C, PHOTO.D, PHOTO.E];
-
-const HIGHLIGHTS = [
-  { icon: Sprout, title: '5:00 AM Harvest', text: 'Cut fresh, never stored' },
-  { icon: Truck, title: '6:30–9:00 AM Delivery', text: 'Across Hyderabad' },
-  { icon: Droplets, title: 'Hydro-organic', text: 'Clean, pesticide-free' }
+const HERO_MEDIA = [
+  { id: PHOTO.A, alt: 'Fresh morning harvest bowl with greens and grains' },
+  { id: PHOTO.B, alt: 'Living microgreen trays and sprouts' },
+  { id: PHOTO.C, alt: 'Nutrient-rich sprout salad bowl' },
+  { id: PHOTO.D, alt: 'Crisp organic greens harvested at dawn' },
+  { id: PHOTO.E, alt: 'Farm-direct morning harvest in Hyderabad' }
 ];
+
+const FEATURE_STRIP = [
+  { icon: Leaf, label: 'Fresh', sub: 'Ingredients' },
+  { icon: Sprout, label: 'Living', sub: 'Microgreens' },
+  { icon: Truck, label: '6:30–9 AM', sub: 'Hyderabad Transit' },
+  { icon: HeartHandshake, label: 'Better', sub: 'Wellness' }
+];
+
+function OrganicBlobFrame({ children }) {
+  return (
+    <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
+      {/* Frosted sage aura behind blob */}
+      <svg
+        viewBox="0 0 500 440"
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-4 h-[calc(100%+2rem)] w-[calc(100%+2rem)] text-[#B8E5BC]/55"
+      >
+        <path
+          fill="currentColor"
+          d="M398.5,72.4C446.2,114.8,476.4,182.1,461.8,243.7C447.2,305.3,387.8,361.2,321.5,388.4C255.2,415.6,182,414.1,119.3,383.9C56.6,353.7,4.4,294.8,1.7,232.9C-1,171,45.8,106.1,105.4,65.7C165,25.3,237.4,9.4,298.6,22.8C359.8,36.2,350.8,30,398.5,72.4Z"
+        />
+      </svg>
+
+      {/* Glassy rim around organic photo frame */}
+      <div
+        className="relative aspect-[5/4] w-full overflow-hidden border border-white/80 bg-white/40 p-1.5 shadow-[0_20px_45px_-20px_rgba(21,59,43,0.3)] backdrop-blur-md"
+        style={{
+          borderRadius: '46% 54% 42% 58% / 52% 38% 62% 48%'
+        }}
+      >
+        <div
+          className="relative h-full w-full overflow-hidden bg-[#E5F0E3]"
+          style={{
+            borderRadius: '46% 54% 42% 58% / 52% 38% 62% 48%'
+          }}
+        >
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function HeroBanner({ onShopNow }) {
   const { products, selectedLocality, setSelectedProduct, addToCart, setActiveTab } = useStore();
@@ -23,117 +65,121 @@ export default function HeroBanner({ onShopNow }) {
   useEffect(() => {
     if (paused) return undefined;
     const timer = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % HERO_IMAGES.length);
-    }, 3500);
+      setCurrentIndex((prev) => (prev + 1) % HERO_MEDIA.length);
+    }, 3800);
     return () => clearInterval(timer);
   }, [paused]);
 
   const oldPrice = spotlight ? spotlight.price + 40 : 0;
   const offPct = spotlight ? Math.round((40 / oldPrice) * 100) : 0;
+  const current = HERO_MEDIA[currentIndex];
 
   return (
-    <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#133A29] via-[#1F5A3E] to-[#4A9173] px-6 pb-8 pt-8 text-white shadow-[0_30px_70px_-30px_rgba(15,45,32,0.8)] sm:px-12 sm:pt-10">
-      {/* Background atmosphere */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(255,255,255,0.18),transparent_60%)]" />
-      <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.18)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
-      <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#98E59E]/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-[#CDEFD2]/20 blur-3xl" />
+    <section className="relative w-full overflow-hidden rounded-[2rem] border border-white/80 bg-white/75 px-6 pb-6 pt-8 text-[#18221B] shadow-[0_24px_60px_-28px_rgba(15,45,32,0.28)] ring-1 ring-[#153B2B]/10 backdrop-blur-xl sm:px-10 lg:px-12 lg:pt-10">
+      {/* Glass sheen & soft botanical highlights */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/75 via-white/35 to-[#DDF1DF]/45"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-[#98E59E]/25 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#CDEFD2]/45 blur-3xl"
+      />
 
-      {/* Heading */}
-      <div className="relative z-10 mb-4 text-center">
-        <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#D8F8DC] backdrop-blur-md">
-          <Sparkles size={11} aria-hidden="true" />
-          <span>Same-Day Morning Harvest • {selectedLocality}</span>
-        </div>
-        <h1 className="font-serif text-5xl font-bold tracking-tight text-[#B8F5B1] drop-shadow-sm sm:text-6xl lg:text-7xl">
-          Verdant <span className="text-white">Greens</span>
-        </h1>
-      </div>
+      <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
+        {/* Left copy + CTAs */}
+        <div className="space-y-5 text-center lg:col-span-5 lg:text-left">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/70 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#35563D] shadow-2xs backdrop-blur-md">
+            <Sparkles size={13} className="text-[#2D5A36]" aria-hidden="true" />
+            <span>Organic • Fresh • {selectedLocality || 'Hyderabad'}</span>
+          </div>
 
-      <div className="relative z-10 grid grid-cols-1 items-center gap-8 pt-2 md:grid-cols-12 md:gap-6">
-        {/* Copy + CTAs */}
-        <div className="space-y-5 text-center md:col-span-4 md:text-left">
-          <p className="mx-auto max-w-xs text-sm leading-relaxed text-[#ECF8F0] md:mx-0">
-            Shop from freshly harvested microgreens, germinated sprout bowls, and living wheatgrass trays at
-            farm-direct prices across Hyderabad.
+          <h1 className="font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#17211A] sm:text-5xl lg:text-[3.35rem]">
+            Eat Good,
+            <br />
+            <span className="text-[#1F4A2B]">Feel Better.</span>
+          </h1>
+
+          <p className="mx-auto max-w-md text-sm leading-relaxed text-[#4D5C51] sm:text-base lg:mx-0">
+            Wholesome microgreens, living root-intact trays, and fresh sprout bowls harvested at 5:00 AM across
+            Hyderabad.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 md:justify-start">
+
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1 lg:justify-start">
             <button
               type="button"
               onClick={onShopNow}
-              className="group inline-flex items-center gap-2.5 rounded-full bg-[#98E59E] py-2 pl-6 pr-2 text-xs font-bold text-[#0F2D20] shadow-[0_12px_28px_-10px_rgba(152,229,158,0.7)] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1F5A3E]"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#1E462A] px-6 py-3 text-xs font-bold text-white shadow-[0_10px_24px_-8px_rgba(30,70,42,0.55)] transition hover:bg-[#14321D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E462A] focus-visible:ring-offset-2 sm:text-sm"
             >
-              <span>Shop Now</span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0F2D20] text-[#98E59E] transition group-hover:translate-x-0.5">
-                <ArrowRight size={14} aria-hidden="true" />
-              </span>
+              <span>Explore Menu</span>
+              <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </button>
+
             <button
               type="button"
               onClick={() => setActiveTab('about')}
-              className="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-6 py-3 text-xs font-bold text-white backdrop-blur-md transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/65 px-5 py-3 text-xs font-semibold text-[#1E462A] shadow-2xs backdrop-blur-md transition hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E462A] sm:text-sm"
             >
-              <span>Learn More</span>
+              <span>Our Story</span>
             </button>
           </div>
         </div>
 
-        {/* Carousel circle */}
-        <div className="flex justify-center md:col-span-4">
-          <div
-            className="relative"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-          >
-            <div aria-hidden="true" className="absolute -inset-6 rounded-full bg-[#98E59E]/20 blur-2xl" />
-            <div
-              aria-hidden="true"
-              className="vg-hero-spin absolute -inset-3 rounded-full border border-dashed border-white/40"
-            />
+        {/* Center organic blob showcase */}
+        <div
+          className="relative lg:col-span-4"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          <OrganicBlobFrame>
+            {HERO_MEDIA.map((item, i) => (
+              <img
+                key={item.id}
+                src={unsplash(item.id, 800)}
+                alt={item.alt}
+                className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${
+                  i === currentIndex ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
+                }`}
+              />
+            ))}
+          </OrganicBlobFrame>
 
-            <div className="relative h-52 w-52 overflow-hidden rounded-full border border-white/30 bg-white/15 p-2 shadow-2xl backdrop-blur sm:h-64 sm:w-64">
-              {HERO_IMAGES.map((photoId, idx) => (
-                <img
-                  key={photoId}
-                  src={unsplash(photoId, 700)}
-                  alt="Fresh Sprouts Harvest"
-                  className={`absolute inset-0 h-full w-full rounded-full object-cover transition-all duration-1000 ${
-                    idx === currentIndex ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
-                  }`}
-                />
-              ))}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-0 right-0 z-20 flex justify-center gap-1.5">
-                {HERO_IMAGES.map((_, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setCurrentIndex(idx)}
-                    className={`h-2 rounded-full transition-all ${idx === currentIndex ? 'w-5 bg-white' : 'w-2 bg-white/50'}`}
-                    aria-label={`Go to slide ${idx + 1}`}
-                  />
-                ))}
+          <div className="mt-4 flex justify-center sm:mt-0 lg:block">
+            <div className="inline-flex items-center gap-2.5 rounded-2xl border border-white/85 bg-white/80 px-3.5 py-2 shadow-lg backdrop-blur-xl sm:absolute sm:-bottom-2 sm:right-2">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#DFEFE0]/90 text-[#265934]">
+                <Leaf size={15} aria-hidden="true" />
+              </span>
+              <div className="text-left leading-tight">
+                <p className="text-xs font-extrabold text-[#17211A]">100% Organic</p>
+                <p className="text-[10px] font-medium text-[#5B6B60]">
+                  {current.alt.split(' ').slice(0, 3).join(' ')}
+                </p>
               </div>
             </div>
+          </div>
 
-            {/* Floating chips */}
-            <span className="vg-hero-float absolute -left-6 top-6 hidden items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold text-[#153B2B] shadow-lg sm:inline-flex">
-              <Leaf size={12} className="text-[#2C6E49]" aria-hidden="true" />
-              Harvested 5 AM
-            </span>
-            <span
-              className="vg-hero-float absolute -right-6 bottom-10 hidden items-center gap-1.5 rounded-full bg-[#153B2B] px-3 py-1.5 text-[10px] font-bold text-[#98E59E] shadow-lg sm:inline-flex"
-              style={{ animationDelay: '-2s' }}
-            >
-              <Droplets size={12} aria-hidden="true" />
-              Pesticide-free
-            </span>
+          <div className="mt-4 flex justify-center gap-1.5">
+            {HERO_MEDIA.map((item, i) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setCurrentIndex(i)}
+                aria-label={`Show hero image ${i + 1}`}
+                className={`h-1.5 rounded-full transition-all ${
+                  i === currentIndex ? 'w-6 bg-[#1E462A]' : 'w-2 bg-[#B6C9B4] hover:bg-[#8FA88D]'
+                }`}
+              />
+            ))}
           </div>
         </div>
 
-        {/* Spotlight product */}
+        {/* Right glassy spotlight pick card */}
         {spotlight && (
-          <div className="flex justify-center md:col-span-4 md:justify-end">
+          <div className="flex justify-center lg:col-span-3 lg:justify-end">
             <div
               role="button"
               tabIndex={0}
@@ -145,26 +191,26 @@ export default function HeroBanner({ onShopNow }) {
                 }
               }}
               aria-label={`View ${spotlight.name}`}
-              className="group relative w-56 cursor-pointer rounded-3xl border border-white bg-white/95 p-3 text-[#152A1B] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.5)] backdrop-blur-md transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="group relative w-full max-w-[15rem] cursor-pointer rounded-3xl border border-white/85 bg-white/75 p-3 text-[#152A1B] shadow-[0_14px_34px_-18px_rgba(21,59,43,0.28)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-white hover:bg-white/90 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E462A]"
             >
-              <span className="absolute -top-2.5 left-4 z-10 rounded-full bg-[#153B2B] px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-[#98E59E] shadow-md">
+              <span className="absolute -top-2.5 left-4 z-10 rounded-full bg-[#1E462A] px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-[#D8F8DC] shadow-xs">
                 Chef&apos;s pick
               </span>
-              <div className="relative mb-3 h-28 w-full overflow-hidden rounded-2xl bg-[#F5F8F6]">
+              <div className="relative mb-3 h-28 w-full overflow-hidden rounded-2xl border border-white/70 bg-[#E8F0E7]/80">
                 <img
                   src={getProductImage(spotlight)}
                   alt={spotlight.name}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
-                <span className="absolute right-2 top-2 rounded-full bg-[#98E59E] px-2 py-0.5 text-[10px] font-extrabold text-[#0F2D20]">
+                <span className="absolute right-2 top-2 rounded-full border border-white/80 bg-white/85 px-2 py-0.5 text-[10px] font-extrabold text-[#1E462A] backdrop-blur-md">
                   {offPct}% OFF
                 </span>
               </div>
               <p className="truncate text-xs font-bold text-[#152A1B]">{spotlight.name}</p>
               <div className="mt-1.5 flex items-center justify-between">
                 <div>
-                  <span className="text-base font-extrabold text-[#153B2B]">₹{spotlight.price}</span>
-                  <span className="ml-1.5 text-[10px] text-[#8A9B8E] line-through">₹{oldPrice}</span>
+                  <span className="text-base font-extrabold text-[#1E462A]">₹{spotlight.price}</span>
+                  <span className="ml-1.5 text-[10px] text-[#7D8F82] line-through">₹{oldPrice}</span>
                 </div>
                 <button
                   type="button"
@@ -173,7 +219,7 @@ export default function HeroBanner({ onShopNow }) {
                     e.stopPropagation();
                     addToCart(spotlight, 1);
                   }}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-[#153B2B] text-[#98E59E] shadow-md transition hover:scale-110 hover:bg-[#0E291D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49]"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1E462A] text-white shadow-xs transition hover:scale-105 hover:bg-[#14321D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E462A]"
                 >
                   <Plus size={15} aria-hidden="true" />
                 </button>
@@ -183,28 +229,20 @@ export default function HeroBanner({ onShopNow }) {
         )}
       </div>
 
-      {/* Highlights */}
-      <div className="relative z-10 mt-8 grid grid-cols-1 gap-3 border-t border-white/15 pt-6 sm:grid-cols-3">
-        {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
-          <div key={title} className="flex items-center justify-center gap-3 sm:justify-start">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#98E59E] ring-1 ring-white/20">
+      {/* Bottom 4-item glassy feature strip */}
+      <div className="relative z-10 mt-8 grid grid-cols-2 gap-3 rounded-2xl border border-white/75 bg-white/55 px-2 py-3.5 backdrop-blur-md sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-[#153B2B]/10">
+        {FEATURE_STRIP.map(({ icon: Icon, label, sub }) => (
+          <div key={label} className="flex items-center justify-center gap-3 px-3 py-1">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/80 bg-white/80 text-[#285935] shadow-2xs">
               <Icon size={18} aria-hidden="true" />
             </span>
-            <div>
-              <p className="text-xs font-bold leading-tight">{title}</p>
-              <p className="text-[11px] text-white/65">{text}</p>
+            <div className="text-left leading-tight">
+              <p className="text-xs font-bold text-[#17211A] sm:text-sm">{label}</p>
+              <p className="text-[11px] text-[#5C6C60]">{sub}</p>
             </div>
           </div>
         ))}
       </div>
-
-      <style>{`
-        @keyframes vg-hero-spin { to { transform: rotate(360deg); } }
-        @keyframes vg-hero-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-        .vg-hero-spin { animation: vg-hero-spin 40s linear infinite; }
-        .vg-hero-float { animation: vg-hero-float 5s ease-in-out infinite; }
-        @media (prefers-reduced-motion: reduce) { .vg-hero-spin, .vg-hero-float { animation: none; } }
-      `}</style>
     </section>
   );
 }
