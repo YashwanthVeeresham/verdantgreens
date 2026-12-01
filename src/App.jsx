@@ -146,7 +146,7 @@ function ScrollToTopButton() {
 
 function AppShell() {
   const { activeTab, setActiveTab, apiError } = useStore();
-  const Page = PAGES[activeTab] || ShopPage;
+  const Page = PAGES[activeTab] || HomePage;
 
   const firstRender = useRef(true);
   useEffect(() => {
@@ -155,13 +155,6 @@ function AppShell() {
       // Start on Home (the store's default tab is 'shop')
       if (activeTab === 'shop') setActiveTab('home');
       return undefined;
-    }
-    if (activeTab === 'shop') {
-      const timer = setTimeout(() => {
-        const el = document.getElementById('products');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 80);
-      return () => clearTimeout(timer);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return undefined;
