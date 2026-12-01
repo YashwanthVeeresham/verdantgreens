@@ -52,7 +52,7 @@ function sproutLine(color) {
   );
 }
 
-// Seedlings scattered across the content container
+// Seedlings scattered across the whole page, adjusted for screen responsiveness
 const SCATTER = [
   { l: 2, t: 15, s: 75, r: -12, o: 0.25, v: 'fill', c: 'url(#vg-grad-a)' },
   { l: 8, t: 45, s: 110, r: 14, o: 0.28, v: 'line', c: '#2C6E49' },
@@ -146,12 +146,13 @@ function ScrollToTopButton() {
 
 function AppShell() {
   const { activeTab, setActiveTab, apiError } = useStore();
-  const Page = PAGES[activeTab] || HomePage;
+  const Page = PAGES[activeTab] || ShopPage;
 
   const firstRender = useRef(true);
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
+      // Start on Home (the store's default tab is 'shop')
       if (activeTab === 'shop') setActiveTab('home');
       return undefined;
     }
@@ -173,94 +174,89 @@ function AppShell() {
         aria-hidden="true"
         className="vg-bg pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-gradient-to-b from-[#F4FAF5] via-[#EEF6F0] to-[#F8FBF8]"
       >
-        <div
-          className="absolute rounded-full bg-[#98E59E]/30 blur-3xl"
-          style={{ left: '-14vmin', top: '-14vmin', width: 'clamp(260px, 60vmin, 620px)', height: 'clamp(260px, 60vmin, 620px)' }}
-        />
-        <div
-          className="absolute rounded-full bg-[#2C6E49]/15 blur-3xl"
-          style={{ right: '-12vmin', top: '25%', width: 'clamp(220px, 52vmin, 540px)', height: 'clamp(220px, 52vmin, 540px)' }}
-        />
-        <div
-          className="absolute rounded-full bg-[#CDEFD2]/50 blur-3xl"
-          style={{ bottom: '-14vmin', left: '25%', width: 'clamp(240px, 56vmin, 580px)', height: 'clamp(240px, 56vmin, 580px)' }}
-        />
+        <div className="absolute rounded-full bg-[#98E59E]/30 blur-3xl" style={{ left: '-14vmin', top: '-14vmin', width: 'clamp(260px, 60vmin, 620px)', height: 'clamp(260px, 60vmin, 620px)' }} />
+        <div className="absolute rounded-full bg-[#2C6E49]/15 blur-3xl" style={{ right: '-12vmin', top: '25%', width: 'clamp(220px, 52vmin, 540px)', height: 'clamp(220px, 52vmin, 540px)' }} />
+        <div className="absolute rounded-full bg-[#CDEFD2]/50 blur-3xl" style={{ bottom: '-14vmin', left: '25%', width: 'clamp(240px, 56vmin, 580px)', height: 'clamp(240px, 56vmin, 580px)' }} />
         <div className="absolute inset-0 opacity-60 [background-image:radial-gradient(rgba(21,59,43,0.10)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
 
-        <div className="relative mx-auto h-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          {[
-            { pos: { right: '-5vmin', top: '-4vmin' }, size: 'clamp(170px, 46vmin, 440px)', flip: false },
-            { pos: { left: '-5vmin', bottom: '-4vmin' }, size: 'clamp(160px, 42vmin, 400px)', flip: true }
-          ].map((c, i) => (
-            <svg
-              key={i}
-              viewBox="0 0 320 320"
-              className="vg-sway absolute opacity-40"
-              style={{ ...c.pos, width: c.size, height: c.size, rotate: c.flip ? '180deg' : undefined }}
-            >
-              {FOLIAGE.map((l, j) => (
-                <g key={j} transform={`translate(${l.x} ${l.y}) rotate(${l.r}) scale(${l.s}) translate(-12 -12)`}>
-                  {sprout(l.c)}
-                </g>
-              ))}
-            </svg>
-          ))}
-
-          <svg width="0" height="0" className="absolute">
-            <defs>
-              <linearGradient id="vg-grad-a" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#6CC57A" />
-                <stop offset="100%" stopColor="#1E5636" />
-              </linearGradient>
-              <linearGradient id="vg-grad-b" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#98E59E" />
-                <stop offset="100%" stopColor="#2C6E49" />
-              </linearGradient>
-            </defs>
+        {/* Microgreen seedling beds: top-right and bottom-left corners */}
+        {[
+          { pos: { right: '-5vmin', top: '-4vmin' }, size: 'clamp(170px, 46vmin, 440px)', flip: false },
+          { pos: { left: '-5vmin', bottom: '-4vmin' }, size: 'clamp(160px, 42vmin, 400px)', flip: true }
+        ].map((c, i) => (
+          <svg
+            key={i}
+            viewBox="0 0 320 320"
+            className="vg-sway absolute opacity-40"
+            style={{ ...c.pos, width: c.size, height: c.size, rotate: c.flip ? '180deg' : undefined }}
+          >
+            {FOLIAGE.map((l, j) => (
+              <g key={j} transform={`translate(${l.x} ${l.y}) rotate(${l.r}) scale(${l.s}) translate(-12 -12)`}>
+                {sprout(l.c)}
+              </g>
+            ))}
           </svg>
+        ))}
 
-          {SCATTER.map((m, i) => (
-            <svg
-              key={i}
-              viewBox="0 0 24 24"
-              className={`vg-scatter vg-sway absolute ${i % 2 ? 'hidden sm:block' : ''} ${i % 3 === 0 ? 'vg-thin' : ''}`}
-              style={{
-                '--s': m.s,
-                left: `${m.l}%`,
-                top: `${m.t}%`,
-                opacity: m.o,
-                rotate: `${m.r}deg`,
-                animationDelay: `${-(i * 1.3)}s`,
-                animationDuration: `${8 + (i % 4) * 2}s`
-              }}
-            >
-              {m.v === 'line' ? sproutLine(m.c) : sprout(m.c, '#7CC98A')}
-            </svg>
-          ))}
+        {/* Shared gradients for the filled seedlings */}
+        <svg width="0" height="0" className="absolute">
+          <defs>
+            <linearGradient id="vg-grad-a" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#6CC57A" />
+              <stop offset="100%" stopColor="#1E5636" />
+            </linearGradient>
+            <linearGradient id="vg-grad-b" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#98E59E" />
+              <stop offset="100%" stopColor="#2C6E49" />
+            </linearGradient>
+          </defs>
+        </svg>
 
-          {FALLING_LEAVES.map((leaf, i) => (
-            <svg
-              key={i}
-              viewBox="0 0 24 24"
-              className={`vg-fall vg-leaf absolute top-0 ${i % 2 ? 'hidden sm:block' : ''}`}
-              style={{
-                '--s': leaf.size,
-                left: `${leaf.left}%`,
-                opacity: leaf.op,
-                '--dx': `${leaf.dx}px`,
-                animationDuration: `${leaf.dur}s`,
-                animationDelay: `${leaf.delay}s`
-              }}
-            >
-              {sprout(leaf.color)}
-            </svg>
-          ))}
-        </div>
+        {/* Seedlings scattered across the page */}
+        {SCATTER.map((m, i) => (
+          <svg
+            key={i}
+            viewBox="0 0 24 24"
+            className={`vg-scatter vg-sway absolute ${i % 2 ? 'hidden sm:block' : ''} ${i % 3 === 0 ? 'vg-thin' : ''}`}
+            style={{
+              '--s': m.s,
+              left: `${m.l}%`,
+              top: `${m.t}%`,
+              opacity: m.o,
+              rotate: `${m.r}deg`,
+              animationDelay: `${-(i * 1.3)}s`,
+              animationDuration: `${8 + (i % 4) * 2}s`
+            }}
+          >
+            {m.v === 'line' ? sproutLine(m.c) : sprout(m.c, '#7CC98A')}
+          </svg>
+        ))}
+
+        {/* Falling microgreens */}
+        {FALLING_LEAVES.map((leaf, i) => (
+          <svg
+            key={i}
+            viewBox="0 0 24 24"
+            className={`vg-fall vg-leaf absolute top-0 ${i % 2 ? 'hidden sm:block' : ''}`}
+            style={{
+              '--s': leaf.size,
+              left: `${leaf.left}%`,
+              opacity: leaf.op,
+              '--dx': `${leaf.dx}px`,
+              animationDuration: `${leaf.dur}s`,
+              animationDelay: `${leaf.delay}s`
+            }}
+          >
+            {sprout(leaf.color)}
+          </svg>
+        ))}
 
         <style>{`
           #products { scroll-margin-top: 110px; }
+          /* Sizes follow the smaller screen side (reference 1440x900), so every screen looks like the same picture */
           .vg-scatter { width: clamp(calc(var(--s) * 0.4px), calc(var(--s) * 0.111vmin), calc(var(--s) * 1.15px)); height: clamp(calc(var(--s) * 0.4px), calc(var(--s) * 0.111vmin), calc(var(--s) * 1.15px)); }
           .vg-fall { width: clamp(calc(var(--s) * 0.6px), calc(var(--s) * 0.111vmin), calc(var(--s) * 1.15px)); height: clamp(calc(var(--s) * 0.6px), calc(var(--s) * 0.111vmin), calc(var(--s) * 1.15px)); }
+          /* Fewer seedlings on short screens (small laptops, landscape phones) */
           @media (max-height: 700px) { .vg-thin { display: none; } }
           @keyframes vg-leaf-fall {
             0%   { transform: translate3d(0, -12vh, 0) rotate(0deg); }
