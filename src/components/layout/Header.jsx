@@ -246,10 +246,7 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen, searchOpen]);
 
-  const isTabActive = (tabId) => {
-    if (tabId === 'home') return activeTab === 'home' || activeTab === 'shop';
-    return activeTab === tabId;
-  };
+  const isTabActive = (tabId) => activeTab === tabId;
 
   const goTab = (id) => {
     setActiveTab(id);
