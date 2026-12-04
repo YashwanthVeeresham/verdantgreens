@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Play, CheckCircle2, Video, X } from 'lucide-react';
+import ResilientImage from '../ui/ResilientImage';
 
 const PROCESS_VIDEOS = [
   {
@@ -139,10 +140,9 @@ export default function ProcessVideoSection() {
               >
                 <div>
                   <div className="relative h-48 w-full overflow-hidden bg-[#E5F0E3]">
-                    <img
+                    <ResilientImage
                       src={vid.thumbnail}
                       alt={vid.title}
-                      loading="lazy"
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
@@ -173,7 +173,7 @@ export default function ProcessVideoSection() {
                   </div>
                 </div>
 
-                <div className="flex items-center space-x-1.5 px-5 pb-5 pt-0 text-[11px] font-semibold text-[#285935]">
+                <div className="flex items-center space-x-1.5 px-5 pb-5 pt-0 text-xs font-semibold text-[#285935]">
                   <CheckCircle2 size={14} aria-hidden="true" />
                   <span>100% Organic &amp; Chemical-Free</span>
                 </div>

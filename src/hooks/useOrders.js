@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchOrdersApi } from '../services/api';
 
-export function useOrders(profile) {
+export function useOrders(authUser) {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   const refresh = useCallback(async () => {
+    if (!authUser?.id) { setOrders([]); setLoading(false); setError(null); return; }
     setLoading(true);
     setError(null);
     try {
@@ -17,7 +18,7 @@ export function useOrders(profile) {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [authUser?.id]);
 
   useEffect(() => {
     refresh();
@@ -29,10 +30,9 @@ export function useOrders(profile) {
     () =>
       orders.filter(
         (o) =>
-          (profile.phone && o.customer?.phone === profile.phone) ||
-          o.customer?.name?.toLowerCase() === profile.name.toLowerCase()
+          String(o.customerId) === authUser?.id
       ),
-    [orders, profile.phone, profile.name]
+    [orders, authUser?.id]
   );
 
   return { orders, userOrders, totalRevenue, loading, error, refresh };

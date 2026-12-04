@@ -3,6 +3,7 @@ import { X, Clock, Minus, Plus, ShoppingBag, ChevronLeft, ChevronRight } from 'l
 import { useStore } from '../../context/StoreContext';
 import { useCarousel } from '../../hooks/useCarousel';
 import { getProductImages } from '../../utils/images';
+import ResilientImage from '../ui/ResilientImage';
 
 export default function ProductModal() {
   const { selectedProduct: product, setSelectedProduct, addToCart } = useStore();
@@ -35,7 +36,7 @@ function ProductModalBody({ product, onClose, addToCart }) {
 
         <div className="md:col-span-6 bg-[#F4F7F5] p-4 sm:p-5 flex flex-col justify-between">
           <div className="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden bg-white border border-[#E2EAE4] shadow-xs">
-            <img
+            <ResilientImage
               src={images[carousel.index]}
               alt={`${product.name} view ${carousel.index + 1}`}
               className="w-full h-full object-cover transition-all duration-500"
@@ -92,7 +93,7 @@ function ProductModalBody({ product, onClose, addToCart }) {
                     : 'border-transparent opacity-70 hover:opacity-100'
                 }`}
               >
-                <img src={url} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
+                <ResilientImage src={url} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
               </button>
             ))}
           </div>
@@ -101,11 +102,11 @@ function ProductModalBody({ product, onClose, addToCart }) {
         <div className="md:col-span-6 p-6 flex flex-col justify-between space-y-4">
           <div className="space-y-3">
             <div>
-              <div className="flex items-center space-x-2 text-[11px] font-bold text-[#2C6E49]">
+              <div className="flex items-center space-x-2 text-xs font-bold text-[#2C6E49]">
                 <Clock size={12} />
                 <span>{isBowl ? 'Freshly Assembled at 5:30 AM' : `${product.harvestDays || 7}-Day Hydroponic Harvest`}</span>
               </div>
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#152A1B] mt-1 pr-6">{product.name}</h2>
+              <h2 id="product-dialog-title" className="font-serif text-xl sm:text-2xl font-bold text-[#152A1B] mt-1 pr-6">{product.name}</h2>
               <p className="text-xs font-semibold text-[#2C6E49]">{product.regional}</p>
             </div>
 
@@ -145,18 +146,18 @@ function ProductModalBody({ product, onClose, addToCart }) {
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   aria-label="Decrease quantity"
-                  className="w-5 h-5 rounded-full bg-white flex items-center justify-center text-[#152A1B] shadow-2xs"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#152A1B] shadow-2xs transition duration-150 hover:bg-[#EAF5EC] active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49]"
                 >
-                  <Minus size={11} />
+                  <Minus size={13} aria-hidden="true" />
                 </button>
                 <span className="text-xs font-bold w-4 text-center">{qty}</span>
                 <button
                   type="button"
                   onClick={() => setQty((q) => q + 1)}
                   aria-label="Increase quantity"
-                  className="w-5 h-5 rounded-full bg-white flex items-center justify-center text-[#152A1B] shadow-2xs"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#152A1B] shadow-2xs transition duration-150 hover:bg-[#EAF5EC] active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49]"
                 >
-                  <Plus size={11} />
+                  <Plus size={13} aria-hidden="true" />
                 </button>
               </div>
 
@@ -166,7 +167,7 @@ function ProductModalBody({ product, onClose, addToCart }) {
                   addToCart(product, qty);
                   onClose();
                 }}
-                className="px-5 py-2.5 rounded-full bg-[#153B2B] hover:bg-[#0D261B] text-white text-xs font-bold flex items-center space-x-1.5 transition shadow"
+                className="inline-flex items-center space-x-1.5 rounded-full bg-[#153B2B] px-5 py-2.5 text-xs font-bold text-white shadow transition hover:bg-[#0D261B] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49]"
               >
                 <ShoppingBag size={13} />
                 <span>Add to Basket</span>

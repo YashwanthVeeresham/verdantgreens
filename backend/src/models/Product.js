@@ -32,6 +32,7 @@ const productSchema = new mongoose.Schema(
       required: true,
       min: 0 
     },
+    stock: { type: Number, required: true, min: 0, default: 0 },
     unit: { 
       type: String, 
       default: 'Living Punnet (80g)' 

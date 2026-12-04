@@ -1,34 +1,6 @@
-import mongoose from 'mongoose';
-import dotenv from 'dotenv';
-
-dotenv.config();
-
-const ATLAS_URI = 'mongodb+srv://verdant_admin:Verdant123@cluster0.mbgarwi.mongodb.net/verdant_hyderabad?retryWrites=true&w=majority';
-
-const productSchema = new mongoose.Schema(
-  {
-    sku: { type: String, required: true, unique: true },
-    name: { type: String, required: true },
-    regional: { type: String, required: true },
-    tagline: { type: String, required: true },
-    category: {
-      type: String,
-      enum: ['bowls', 'greens', 'nutty', 'vitality', 'peppery', 'tangy'],
-      required: true,
-    },
-    price: { type: Number, required: true },
-    unit: { type: String, default: 'Living Punnet (80g)' },
-    harvestDays: { type: Number, default: 7 },
-    flavor: { type: String },
-    biomarker: { type: String },
-    idealFor: { type: String },
-    badge: { type: String },
-    isAvailable: { type: Boolean, default: true },
-  },
-  { timestamps: true }
-);
-
-const Product = mongoose.models.Product || mongoose.model('Product', productSchema);
+import './config/loadEnv.js';
+import Product from './models/Product.js';
+import { connectDB } from './config/db.js';
 
 const products = [
   {
@@ -175,24 +147,14 @@ const products = [
 
 async function seedData() {
   try {
-    const uri = process.env.MONGO_URI || ATLAS_URI;
-    console.log('Connecting to MongoDB Atlas...');
-    
-    // Explicit TLS options to bypass OpenSSL alert 80 on Windows
-    await mongoose.connect(uri, {
-      tls: true,
-      tlsAllowInvalidCertificates: true,
-      serverSelectionTimeoutMS: 7000,
-    });
-    
-    console.log('Connected to MongoDB Atlas!');
+    await connectDB();
 
     await Product.deleteMany({});
-    await Product.insertMany(products);
+    await Product.insertMany(products.map((product) => ({ ...product, stock: 100 })));
     console.log('Hyderabad Greens & Sprouts Bowls Seeded Successfully!');
     process.exit(0);
   } catch (error) {
-    console.error('Seed Error:', error.message);
+    console.error('Seed failed. Check MONGO_URI and database network access.', error.name);
     process.exit(1);
   }
 }

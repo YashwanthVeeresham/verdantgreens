@@ -6,12 +6,15 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "seed": "node src/seed.js"
+    "seed": "node src/seed.js",
+    "seed:user": "node src/seedUser.js",
+    "test": "node --test"
   },
   "dependencies": {
     "cors": "^2.8.6",
     "dotenv": "^16.6.1",
     "express": "^4.22.3",
+    "express-rate-limit": "^7.5.0",
     "helmet": "^7.2.0",
     "mongoose": "^8.24.8",
     "morgan": "^1.12.1",

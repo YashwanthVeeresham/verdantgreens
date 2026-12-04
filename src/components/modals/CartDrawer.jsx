@@ -3,7 +3,8 @@ import { X, ShoppingBag, Leaf, Plus, Minus, Truck, Tag, MapPin, Phone, Home, Use
 import { useStore } from '../../context/StoreContext';
 import { getProductImage } from '../../utils/images';
 import { getId } from '../../utils/filters';
-import { COUPONS, FREE_SHIPPING_THRESHOLD } from '../../constants/config';
+import { FREE_SHIPPING_THRESHOLD } from '../../constants/config';
+import ResilientImage from '../ui/ResilientImage';
 
 function CartLine({ item }) {
   const { updateQty } = useStore();
@@ -12,7 +13,7 @@ function CartLine({ item }) {
 
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-[#E2EAE4] bg-white p-3 shadow-[0_1px_2px_rgba(21,59,43,0.04)] transition hover:border-[#2C6E49]/40 hover:shadow-[0_8px_24px_-12px_rgba(21,59,43,0.25)]">
-      <img
+      <ResilientImage
         src={getProductImage(item)}
         alt={item.name}
         className="h-16 w-16 shrink-0 rounded-xl border border-[#E2EAE4] object-cover"
@@ -25,7 +26,7 @@ function CartLine({ item }) {
             type="button"
             onClick={() => updateQty(id, -1)}
             aria-label="Decrease quantity"
-            className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#153B2B] shadow-sm transition hover:bg-[#153B2B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49]"
+            className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#153B2B] shadow-sm transition duration-150 hover:bg-[#153B2B] hover:text-white active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49]"
           >
             <Minus size={12} aria-hidden="true" />
           </button>
@@ -34,7 +35,7 @@ function CartLine({ item }) {
             type="button"
             onClick={() => updateQty(id, 1)}
             aria-label="Increase quantity"
-            className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#153B2B] shadow-sm transition hover:bg-[#153B2B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49]"
+            className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#153B2B] shadow-sm transition duration-150 hover:bg-[#153B2B] hover:text-white active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49]"
           >
             <Plus size={12} aria-hidden="true" />
           </button>
@@ -45,10 +46,10 @@ function CartLine({ item }) {
   );
 }
 
-function DeliveryField({ label, icon: Icon, ...props }) {
+function DeliveryField({ id, label, icon: Icon, ...props }) {
   return (
     <div>
-      <label className="mb-1 block text-[10px] font-bold uppercase tracking-wide text-[#6C7D6E]">{label}</label>
+      <label htmlFor={id} className="mb-1 block text-[10px] font-bold uppercase tracking-wide text-[#6C7D6E]">{label}</label>
       <div className="relative">
         <Icon
           size={14}
@@ -56,6 +57,7 @@ function DeliveryField({ label, icon: Icon, ...props }) {
           className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#2C6E49]"
         />
         <input
+          id={id}
           {...props}
           className="h-10 w-full rounded-xl border border-[#DCE6DF] bg-[#F8FBF9] pl-9 pr-3 text-xs text-[#152A1B] transition hover:border-[#B9D0BF] focus:border-[#2C6E49] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#2C6E49]/10"
         />
@@ -86,32 +88,52 @@ function DeliveryForm() {
       </div>
       <div className="space-y-2.5">
         <DeliveryField
+          id="checkout-name"
           label="Full Name"
           icon={User}
           type="text"
+          autoComplete="name"
+          minLength={2}
+          maxLength={100}
+          required
           value={profile.name}
           onChange={(e) => updateProfile({ name: e.target.value })}
         />
         <div className="grid grid-cols-2 gap-2.5">
           <DeliveryField
+            id="checkout-phone"
             label="Phone"
             icon={Phone}
-            type="text"
+            type="tel"
+            autoComplete="tel"
+            pattern="\+?[0-9\s()-]{10,20}"
+            title="Enter a valid phone number"
+            required
             value={profile.phone}
             onChange={(e) => updateProfile({ phone: e.target.value })}
           />
           <DeliveryField
+            id="checkout-pincode"
             label="Pincode"
             icon={MapPin}
             type="text"
+            inputMode="numeric"
+            pattern="[0-9]{6}"
+            maxLength={6}
+            required
             value={profile.pincode}
             onChange={(e) => updateProfile({ pincode: e.target.value })}
           />
         </div>
         <DeliveryField
+          id="checkout-street"
           label="Street & Flat / House"
           icon={Home}
           type="text"
+          autoComplete="street-address"
+          minLength={5}
+          maxLength={250}
+          required
           value={profile.street}
           onChange={(e) => updateProfile({ street: e.target.value })}
         />
@@ -149,6 +171,7 @@ function CartSummary() {
   const {
     totals,
     appliedCoupon,
+    appliedCouponDetails,
     couponInput,
     setCouponInput,
     couponError,
@@ -156,10 +179,12 @@ function CartSummary() {
     profile,
     selectedLocality,
     checkout,
-    isSubmitting
+    isSubmitting,
+    checkoutError,
+    authUser
   } = useStore();
 
-  const coupon = COUPONS[appliedCoupon];
+  const coupon = appliedCouponDetails;
   const belowMin = coupon && totals.subtotal < coupon.minSubtotal;
 
   return (
@@ -188,10 +213,10 @@ function CartSummary() {
         </button>
       </div>
 
-      {couponError && <p className="text-[11px] text-red-600">{couponError}</p>}
+      {couponError && <p className="text-xs text-red-600">{couponError}</p>}
 
       {belowMin && (
-        <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-[11px] text-amber-700">
+        <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs text-amber-700">
           Add ₹{coupon.minSubtotal - totals.subtotal} more to unlock {coupon.label} with <strong>{appliedCoupon}</strong>.
         </p>
       )}
@@ -212,7 +237,7 @@ function CartSummary() {
         <div className="flex justify-between text-[#7A8C7E]">
           <span>Morning Delivery ({profile.locality || selectedLocality})</span>
           <span className={totals.shipping === 0 ? 'font-semibold text-[#2C6E49]' : ''}>
-            {totals.shipping === 0 ? `FREE (Over ₹${FREE_SHIPPING_THRESHOLD})` : `₹${totals.shipping}`}
+            {totals.shipping === 0 ? `FREE (₹${FREE_SHIPPING_THRESHOLD}+)` : `₹${totals.shipping}`}
           </span>
         </div>
         <div className="flex items-baseline justify-between border-t border-dashed border-[#DCE6DF] pt-3 text-[#152A1B]">
@@ -220,6 +245,9 @@ function CartSummary() {
           <span className="font-serif text-2xl font-bold">₹{totals.total}</span>
         </div>
       </div>
+
+      {checkoutError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">{checkoutError}</p>}
+      {!authUser && <p className="text-xs text-[#6C7D6E]">Sign in is required to place an order.</p>}
 
       <button
         type="button"
@@ -230,8 +258,11 @@ function CartSummary() {
         }`}
       >
         <Lock size={15} aria-hidden="true" />
-        <span>{isSubmitting ? 'Scheduling with Harvest API...' : `Confirm Order via UPI / COD (₹${totals.total})`}</span>
+        <span>{isSubmitting ? 'Saving your order request...' : `Place Order Request (₹${totals.total})`}</span>
       </button>
+      <p className="text-center text-xs leading-normal text-[#5C6C60]">
+        Online payment is not collected in this checkout flow; payment will remain pending.
+      </p>
     </div>
   );
 }
@@ -276,7 +307,7 @@ export default function CartDrawer() {
             <div>
               <h3 className="font-serif text-xl font-bold leading-tight text-[#152A1B]">Your Harvest Basket</h3>
               {cart.length > 0 && (
-                <p className="text-[11px] text-[#7A8C7E]">
+                <p className="text-xs text-[#7A8C7E]">
                   {itemCount} {itemCount === 1 ? 'item' : 'items'} ready for tomorrow morning
                 </p>
               )}

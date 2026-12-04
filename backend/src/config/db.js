@@ -1,11 +1,8 @@
 import mongoose from 'mongoose';
 
 export const connectDB = async () => {
-  try {
-    const conn = await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/verdant_hyderabad');
-    console.log(`MongoDB Connected: ${conn.connection.host}`);
-  } catch (error) {
-    console.error(`Database connection error: ${error.message}`);
-    process.exit(1);
-  }
+  if (!process.env.MONGO_URI) throw new Error('MONGO_URI is required. Configure backend/.env from backend/.env.example.');
+  const conn = await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 10000 });
+  console.log(`MongoDB connected to ${conn.connection.name}`);
+  return conn;
 };

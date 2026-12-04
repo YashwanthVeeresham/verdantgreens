@@ -52,7 +52,7 @@ function OrderCard({ order, idx }) {
           </span>
         </div>
         <div className="flex items-center gap-3">
-          <span className={`rounded-full border px-3 py-1 text-[11px] font-bold ${statusStyle(order.orderStatus)}`}>
+          <span className={`rounded-full border px-3 py-1 text-xs font-bold ${statusStyle(order.orderStatus)}`}>
             {status}
           </span>
           <span className="font-serif text-2xl font-bold text-[#152A1B]">₹{order.finalAmount}</span>
@@ -88,7 +88,7 @@ function OrderCard({ order, idx }) {
         </div>
 
         <div className="space-y-2.5 rounded-2xl border border-[#E2EAE4] bg-[#F5F8F6] p-4">
-          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#152A1B]">
+          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#152A1B]">
             <Package size={13} className="text-[#2C6E49]" aria-hidden="true" />
             Items in Order
           </p>
@@ -118,8 +118,16 @@ function OrderCard({ order, idx }) {
 }
 
 export default function OrdersPage() {
-  const { orders: ordersState, setActiveTab } = useStore();
+  const { orders: ordersState, setActiveTab, authUser, authLoading, setIsLoginOpen } = useStore();
   const { orders, totalRevenue, loading, error, refresh } = ordersState;
+
+  if (!authLoading && !authUser) return (
+    <div className="mx-auto max-w-xl space-y-4 rounded-3xl border border-[#E2EAE4] bg-white/90 p-12 text-center shadow-[0_8px_30px_-18px_rgba(21,59,43,0.3)]">
+      <h1 className="font-serif text-2xl font-bold text-[#152A1B]">Sign in to view your orders</h1>
+      <p className="text-sm text-[#7A8C7E]">Order history is private to your account.</p>
+      <button type="button" onClick={() => setIsLoginOpen(true)} className="rounded-full bg-[#153B2B] px-6 py-3 text-xs font-bold text-white">Login / Signup</button>
+    </div>
+  );
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">

@@ -1,19 +1,20 @@
 import { useCallback, useEffect, useState } from 'react';
-import { DEFAULT_PROFILE, DEMO_PROFILE, PROFILE_STORAGE_KEY } from '../constants/config';
+import { DEFAULT_PROFILE, PROFILE_STORAGE_KEY } from '../constants/config';
 
 const readStoredProfile = () => {
   try {
     const saved = localStorage.getItem(PROFILE_STORAGE_KEY);
     if (saved) return JSON.parse(saved);
   } catch {
-    // fall through to demo profile
+    // Invalid or unavailable local data falls back to the guest profile.
   }
-  return DEMO_PROFILE;
+  return DEFAULT_PROFILE;
 };
 
 export function useUserProfile() {
   const [profile, setProfile] = useState(readStoredProfile);
   const [savedFeedback, setSavedFeedback] = useState(false);
+  const [saveError, setSaveError] = useState(null);
 
   useEffect(() => {
     if (!savedFeedback) return undefined;
@@ -24,30 +25,26 @@ export function useUserProfile() {
   const updateProfile = useCallback((patch) => setProfile((prev) => ({ ...prev, ...patch })), []);
 
   const saveProfile = useCallback(() => {
-    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
-    setSavedFeedback(true);
+    try {
+      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+      setSaveError(null);
+      setSavedFeedback(true);
+      return true;
+    } catch {
+      setSavedFeedback(false);
+      setSaveError('This browser could not save your profile. Your changes may not persist after reloading.');
+      return false;
+    }
   }, [profile]);
 
-  const signIn = useCallback(
-    ({ name, email, phone, remember, isNew }) => {
-      const next = {
-        ...profile,
-        name: name.trim() || (email ? email.split('@')[0] : profile.name),
-        email: email.trim() || profile.email,
-        phone: phone.trim() || profile.phone,
-        memberTier: isNew ? 'New Harvest Member' : 'Greenhouse Resident (Daily Harvest)'
-      };
-      setProfile(next);
-      if (remember) localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(next));
-      return next;
-    },
-    [profile]
-  );
-
   const signOut = useCallback(() => {
-    localStorage.removeItem(PROFILE_STORAGE_KEY);
+    try {
+      localStorage.removeItem(PROFILE_STORAGE_KEY);
+    } catch {
+      // Sign out must still clear the in-memory profile if storage is unavailable.
+    }
     setProfile(DEFAULT_PROFILE);
   }, []);
 
-  return { profile, updateProfile, saveProfile, savedFeedback, signIn, signOut };
+  return { profile, updateProfile, saveProfile, savedFeedback, saveError, signOut };
 }

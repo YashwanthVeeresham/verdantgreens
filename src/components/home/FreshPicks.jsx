@@ -7,6 +7,7 @@ import { useStore } from '../../context/StoreContext';
 import { unsplash } from '../../utils/unsplash';
 import { PHOTO } from '../../data/products';
 import { getId } from '../../utils/filters';
+import ResilientImage from '../ui/ResilientImage';
 
 const FreshPicks = forwardRef(function FreshPicks({ items, loading, onShowAll }, ref) {
   const { selectedLocality, setActiveTab } = useStore();
@@ -45,7 +46,7 @@ const FreshPicks = forwardRef(function FreshPicks({ items, loading, onShowAll },
               </div>
             </div>
             <div className="mt-4 flex justify-center">
-              <img
+              <ResilientImage
                 src={unsplash(PHOTO.B, 600)}
                 alt="Fresh Harvest Basket"
                 className="w-52 h-40 object-cover rounded-2xl shadow-md border-4 border-white"

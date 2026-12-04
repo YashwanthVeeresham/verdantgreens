@@ -15,6 +15,7 @@ import { useStore } from '../context/StoreContext';
 import { BOX_CAPACITIES } from '../constants/config';
 import { getBoxPrice } from '../utils/pricing';
 import { getProductImage } from '../utils/images';
+import ResilientImage from '../components/ui/ResilientImage';
 import { getId } from '../utils/filters';
 
 const FREQUENCIES = [
@@ -151,7 +152,7 @@ export default function BoxBuilderPage() {
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className="rounded-full bg-[#1E462A] px-4 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#14321D]"
+            className="rounded-full bg-[#1E462A] px-4 py-1.5 text-xs font-bold text-white transition hover:bg-[#14321D]"
           >
             View Basket
           </button>
@@ -177,15 +178,15 @@ export default function BoxBuilderPage() {
                     type="button"
                     onClick={() => handleTierChange(key)}
                     aria-pressed={active}
-                    className={`relative flex flex-col justify-between rounded-3xl border p-5 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E462A] ${
+                    className={`relative flex flex-col justify-between rounded-3xl border p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E462A] ${
                       active
                         ? 'border-[#1E462A] bg-[#1E462A] text-white shadow-[0_16px_34px_-16px_rgba(30,70,42,0.65)] -translate-y-0.5'
-                        : 'border-white/85 bg-white/75 text-[#17211A] ring-1 ring-[#153B2B]/8 hover:bg-white hover:shadow-md'
+                        : 'border-[#E2EAE4] bg-white/75 text-[#17211A] ring-1 ring-[#153B2B]/8 hover:border-[#8FA88D] hover:bg-white'
                     }`}
                   >
                     {isPopular && (
                       <span
-                        className={`absolute -top-2.5 right-4 rounded-full px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider shadow-2xs ${
+                        className={`absolute -top-2.5 right-4 rounded-full px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider shadow-2xs ${
                           active ? 'bg-[#98E59E] text-[#0F2D20]' : 'bg-[#1E462A] text-[#B8F5B1]'
                         }`}
                       >
@@ -211,7 +212,7 @@ export default function BoxBuilderPage() {
                       <span className={`text-2xl font-extrabold ${active ? 'text-white' : 'text-[#1E462A]'}`}>
                         ₹{val.price}
                       </span>
-                      <span className={`text-[11px] ${active ? 'text-white/70' : 'text-[#7D8F82]'}`}>/ base box</span>
+                      <span className={`text-xs ${active ? 'text-white/70' : 'text-[#7D8F82]'}`}>/ base box</span>
                     </div>
                   </button>
                 );
@@ -247,7 +248,7 @@ export default function BoxBuilderPage() {
                       </div>
                       <p className="text-xs text-[#5C6C60]">{f.note}</p>
                     </div>
-                    <span className="shrink-0 rounded-full bg-[#1E462A] px-2.5 py-1 text-[10px] font-bold text-[#B8F5B1]">
+                    <span className="shrink-0 rounded-full bg-[#1E462A] px-2.5 py-1 text-xs font-bold text-[#B8F5B1]">
                       {f.badge}
                     </span>
                   </button>
@@ -325,25 +326,25 @@ export default function BoxBuilderPage() {
                         toggle(item);
                       }
                     }}
-                    className={`group flex items-center justify-between gap-3 rounded-2xl border p-3 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E462A] ${
+                    className={`group flex h-full min-w-0 items-center justify-between gap-3 rounded-2xl border p-3 transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E462A] ${
                       isSelected
-                        ? 'border-[#1E462A] bg-[#E3F0E1]/90 shadow-xs'
+                        ? 'border-[#1E462A] bg-[#E3F0E1]/90 shadow-sm'
                         : disabled
                           ? 'cursor-not-allowed border-white/60 bg-white/40 opacity-50'
-                          : 'cursor-pointer border-white/85 bg-white/75 hover:-translate-y-0.5 hover:bg-white hover:shadow-sm'
+                          : 'cursor-pointer border-[#E2EAE4] bg-white/75 hover:-translate-y-0.5 hover:border-[#8FA88D] hover:bg-white hover:shadow-md'
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <img
+                      <ResilientImage
                         src={getProductImage(item)}
                         alt={item.name}
                         className="h-14 w-14 shrink-0 rounded-xl border border-white/80 object-cover bg-[#EBF3E8]"
                       />
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-bold text-[#17211A]">{item.name.split('/')[0]}</p>
-                        <p className="truncate text-xs text-[#5C6C60]">{item.regional || item.weight || 'Fresh Pack'}</p>
+                        <p className="line-clamp-2 font-serif text-sm font-bold leading-tight text-[#17211A]">{item.name.split('/')[0]}</p>
+                        <p className="line-clamp-1 text-xs leading-normal text-[#5C6C60]">{item.regional || item.weight || 'Fresh Pack'}</p>
                         {item.protein && (
-                          <span className="mt-1 inline-block rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-bold text-[#285935]">
+                          <span className="mt-1 inline-block rounded-full bg-white/80 px-2 py-0.5 text-xs font-bold text-[#285935]">
                             {item.protein} Protein
                           </span>
                         )}
@@ -376,13 +377,13 @@ export default function BoxBuilderPage() {
                 </span>
                 <div>
                   <h3 className="font-serif text-lg font-bold leading-tight">{currentTier.name}</h3>
-                  <p className="text-[11px] font-medium text-[#5C6C60]">
+                  <p className="text-xs font-medium text-[#5C6C60]">
                     {FREQUENCIES.find((f) => f.id === frequency)?.label}
                   </p>
                 </div>
               </div>
               {savings > 0 && (
-                <span className="rounded-full bg-[#E3F0E1] px-2.5 py-1 text-[10px] font-extrabold text-[#1E462A]">
+                <span className="rounded-full bg-[#E3F0E1] px-2.5 py-1 text-xs font-extrabold text-[#1E462A]">
                   Save ₹{savings}
                 </span>
               )}
@@ -390,7 +391,7 @@ export default function BoxBuilderPage() {
 
             {/* Selected Slots List */}
             <div className="my-5 space-y-2">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#5C6C60]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#5C6C60]">
                 Box Contents ({selected.length}/{capacity})
               </p>
               <div className="max-h-60 space-y-2 overflow-y-auto pr-1">
@@ -403,7 +404,7 @@ export default function BoxBuilderPage() {
                         className="flex items-center justify-between gap-2 rounded-2xl border border-white/85 bg-white/75 px-3 py-2 text-xs"
                       >
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <img
+                          <ResilientImage
                             src={getProductImage(item)}
                             alt=""
                             className="h-8 w-8 shrink-0 rounded-lg object-cover"
@@ -440,7 +441,7 @@ export default function BoxBuilderPage() {
                 <div>
                   <p className="text-xs font-medium text-[#5C6C60]">Total per cycle</p>
                   {savings > 0 && (
-                    <p className="text-[11px] text-[#285935]">Includes subscriber discount</p>
+                    <p className="text-xs text-[#285935]">Includes subscriber discount</p>
                   )}
                 </div>
                 <div className="text-right">

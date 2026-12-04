@@ -40,8 +40,9 @@ export default function ReviewForm({ onDone }) {
     <form onSubmit={submit} className="bg-white p-5 rounded-3xl border border-[#E2EAE4] shadow-sm space-y-4 text-xs">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
-          <label className="text-[11px] font-bold text-[#152A1B] block mb-1">Your Name</label>
+          <label htmlFor="review-name" className="text-xs font-bold text-[#152A1B] block mb-1">Your Name</label>
           <input
+            id="review-name"
             type="text"
             required
             placeholder={profile.name || 'e.g. Rohan Sharma'}
@@ -51,8 +52,8 @@ export default function ReviewForm({ onDone }) {
           />
         </div>
         <div>
-          <label className="text-[11px] font-bold text-[#152A1B] block mb-1">Hyderabad Hub</label>
-          <select value={form.locality} onChange={(e) => set({ locality: e.target.value })} className={`${inputCls} bg-white`}>
+          <label htmlFor="review-locality" className="text-xs font-bold text-[#152A1B] block mb-1">Hyderabad Hub</label>
+          <select id="review-locality" value={form.locality} onChange={(e) => set({ locality: e.target.value })} className={`${inputCls} bg-white`}>
             {LOCALITIES.map((loc) => (
               <option key={loc} value={loc}>
                 {loc}
@@ -61,8 +62,8 @@ export default function ReviewForm({ onDone }) {
           </select>
         </div>
         <div>
-          <label className="text-[11px] font-bold text-[#152A1B] block mb-1">Ordered Bowl / Tray</label>
-          <select value={form.productSku} onChange={(e) => set({ productSku: e.target.value })} className={`${inputCls} bg-white`}>
+          <label htmlFor="review-product" className="text-xs font-bold text-[#152A1B] block mb-1">Ordered Bowl / Tray</label>
+          <select id="review-product" value={form.productSku} onChange={(e) => set({ productSku: e.target.value })} className={`${inputCls} bg-white`}>
             {products.map((p) => (
               <option key={p.sku || p.id} value={p.sku || p.id}>
                 {p.name}
@@ -73,8 +74,9 @@ export default function ReviewForm({ onDone }) {
       </div>
 
       <div>
-        <label className="text-[11px] font-bold text-[#152A1B] block mb-1">Your Review</label>
+        <label htmlFor="review-comment" className="text-xs font-bold text-[#152A1B] block mb-1">Your Review</label>
         <textarea
+          id="review-comment"
           rows={2}
           required
           placeholder="How was the morning harvest freshness, crunch, and delivery timing?"

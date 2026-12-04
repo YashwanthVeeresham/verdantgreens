@@ -1,6 +1,7 @@
 import React from 'react';
 import { useStore } from '../../context/StoreContext';
 import { getProductImage } from '../../utils/images';
+import ResilientImage from '../ui/ResilientImage';
 
 export default function ProductMarquee() {
   const { products, setSelectedProduct, addToCart } = useStore();
@@ -26,10 +27,10 @@ export default function ProductMarquee() {
               className="cursor-pointer w-60 bg-white rounded-2xl border border-[#E5ECE7] p-3 shadow-xs hover:shadow-md hover:border-[#2C6E49] transition shrink-0 flex items-center space-x-3"
             >
               <div className="w-16 h-16 rounded-xl bg-[#F5F8F6] overflow-hidden shrink-0">
-                <img src={getProductImage(item)} alt={item.name} className="w-full h-full object-cover" />
+                <ResilientImage src={getProductImage(item)} alt={item.name} className="w-full h-full object-cover" />
               </div>
               <div className="flex-1 min-w-0">
-                <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#EAF5EC] text-[#1E5636]">
+                <span className="text-[10px] leading-normal font-bold px-2 py-0.5 rounded-full bg-[#EAF5EC] text-[#1E5636]">
                   {item.badge || 'Fresh Harvest'}
                 </span>
                 <p className="text-xs font-bold text-[#152A1B] truncate mt-1">{item.name}</p>

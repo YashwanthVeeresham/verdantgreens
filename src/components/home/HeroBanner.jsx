@@ -4,6 +4,7 @@ import { useStore } from '../../context/StoreContext';
 import { getProductImage } from '../../utils/images';
 import { unsplash } from '../../utils/unsplash';
 import { PHOTO } from '../../data/products';
+import ResilientImage from '../ui/ResilientImage';
 
 const HERO_MEDIA = [
   { id: PHOTO.A, alt: 'Fresh morning harvest bowl with greens and grains' },
@@ -22,7 +23,7 @@ const FEATURE_STRIP = [
 
 function OrganicBlobFrame({ children }) {
   return (
-    <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
+    <div className="relative mx-auto w-full max-w-full sm:max-w-md lg:max-w-lg">
       {/* Frosted sage aura behind blob */}
       <svg
         viewBox="0 0 500 440"
@@ -75,7 +76,7 @@ export default function HeroBanner({ onShopNow }) {
   const current = HERO_MEDIA[currentIndex];
 
   return (
-    <section className="relative w-full overflow-hidden rounded-[2rem] border border-white/80 bg-white/75 px-6 pb-6 pt-8 text-[#18221B] shadow-[0_24px_60px_-28px_rgba(15,45,32,0.28)] ring-1 ring-[#153B2B]/10 backdrop-blur-xl sm:px-10 lg:px-12 lg:pt-10">
+    <section className="relative w-full min-w-0 overflow-hidden rounded-[2rem] border border-white/80 bg-white/75 px-4 pb-6 pt-7 text-[#18221B] shadow-[0_24px_60px_-28px_rgba(15,45,32,0.28)] ring-1 ring-[#153B2B]/10 backdrop-blur-xl sm:px-10 sm:pt-8 lg:px-12 lg:pt-10">
       {/* Glass sheen & soft botanical highlights */}
       <div
         aria-hidden="true"
@@ -90,15 +91,15 @@ export default function HeroBanner({ onShopNow }) {
         className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#CDEFD2]/45 blur-3xl"
       />
 
-      <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
+      <div className="relative z-10 grid min-w-0 grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-6">
         {/* Left copy + CTAs */}
-        <div className="space-y-5 text-center lg:col-span-5 lg:text-left">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/70 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#35563D] shadow-2xs backdrop-blur-md">
+        <div className="min-w-0 space-y-5 text-center lg:col-span-5 lg:text-left">
+          <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-full border border-white/80 bg-white/70 px-2.5 py-1 text-[10px] leading-normal font-bold uppercase tracking-widest text-[#35563D] shadow-2xs backdrop-blur-md sm:gap-2 sm:px-3.5 sm:text-xs sm:tracking-widest">
             <Sparkles size={13} className="text-[#2D5A36]" aria-hidden="true" />
             <span>Organic • Fresh • {selectedLocality || 'Hyderabad'}</span>
           </div>
 
-          <h1 className="font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#17211A] sm:text-5xl lg:text-[3.35rem]">
+          <h1 className="font-serif text-3xl font-bold leading-[1.08] tracking-tight text-[#17211A] sm:text-5xl lg:text-5xl">
             Eat Good,
             <br />
             <span className="text-[#1F4A2B]">Feel Better.</span>
@@ -137,7 +138,7 @@ export default function HeroBanner({ onShopNow }) {
         >
           <OrganicBlobFrame>
             {HERO_MEDIA.map((item, i) => (
-              <img
+              <ResilientImage
                 key={item.id}
                 src={unsplash(item.id, 800)}
                 alt={item.alt}
@@ -193,11 +194,11 @@ export default function HeroBanner({ onShopNow }) {
               aria-label={`View ${spotlight.name}`}
               className="group relative w-full max-w-[15rem] cursor-pointer rounded-3xl border border-white/85 bg-white/75 p-3 text-[#152A1B] shadow-[0_14px_34px_-18px_rgba(21,59,43,0.28)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-white hover:bg-white/90 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E462A]"
             >
-              <span className="absolute -top-2.5 left-4 z-10 rounded-full bg-[#1E462A] px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-[#D8F8DC] shadow-xs">
+              <span className="absolute -top-2.5 left-4 z-10 rounded-full bg-[#1E462A] px-3 py-1 text-[10px] leading-normal font-bold uppercase tracking-wider text-[#D8F8DC] shadow-xs">
                 Chef&apos;s pick
               </span>
               <div className="relative mb-3 h-28 w-full overflow-hidden rounded-2xl border border-white/70 bg-[#E8F0E7]/80">
-                <img
+              <ResilientImage
                   src={getProductImage(spotlight)}
                   alt={spotlight.name}
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
@@ -238,7 +239,7 @@ export default function HeroBanner({ onShopNow }) {
             </span>
             <div className="text-left leading-tight">
               <p className="text-xs font-bold text-[#17211A] sm:text-sm">{label}</p>
-              <p className="text-[11px] text-[#5C6C60]">{sub}</p>
+              <p className="text-xs text-[#5C6C60]">{sub}</p>
             </div>
           </div>
         ))}

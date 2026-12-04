@@ -77,13 +77,13 @@ export default function ShopPage() {
     <div className="space-y-10">
       {/* Glassy Shop Header Bar */}
       <section className="rounded-[2rem] border border-white/80 bg-white/75 p-6 shadow-[0_20px_50px_-25px_rgba(15,45,32,0.22)] ring-1 ring-[#153B2B]/10 backdrop-blur-xl sm:p-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="space-y-2">
+        <div className="flex flex-col justify-between gap-6 xl:flex-row xl:items-end">
+          <div className="min-w-0 space-y-2">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/75 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#285935]">
               <SlidersHorizontal size={12} aria-hidden="true" />
               <span>Daily Harvest Storefront • {selectedLocality}</span>
             </div>
-            <h1 className="font-serif text-3xl font-bold text-[#17211A] sm:text-4xl">
+            <h1 className="font-serif text-2xl font-bold leading-tight text-[#17211A] sm:text-4xl">
               Fresh Microgreens, Sprouts &amp; Bowls
             </h1>
             <p className="max-w-2xl text-xs leading-relaxed text-[#4D5C51] sm:text-sm">
@@ -92,8 +92,8 @@ export default function ShopPage() {
           </div>
 
           {/* Search + Sort Controls */}
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-            <div className="relative min-w-[220px]">
+          <div className="flex min-w-0 flex-col gap-2.5 sm:flex-row sm:items-center">
+            <div className="relative w-full min-w-0 sm:min-w-[220px]">
               <Search
                 size={15}
                 aria-hidden="true"
@@ -119,7 +119,7 @@ export default function ShopPage() {
               )}
             </div>
 
-            <label className="inline-flex h-10 items-center gap-2 rounded-full border border-white/85 bg-white/80 px-3.5 text-xs font-semibold text-[#17211A] backdrop-blur-md">
+            <label className="inline-flex h-10 w-fit max-w-full items-center gap-2 rounded-full border border-white/85 bg-white/80 px-3.5 text-xs font-semibold text-[#17211A] backdrop-blur-md">
               <ArrowUpDown size={14} className="text-[#285935]" aria-hidden="true" />
               <span className="sr-only">Sort products</span>
               <select
@@ -141,7 +141,7 @@ export default function ShopPage() {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#153B2B]/10 pt-4">
           <FilterPills value={collectionPill} onChange={setCollectionPill} />
 
-          <div className="flex items-center gap-3 text-xs text-[#5C6C60]">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs text-[#5C6C60]">
             <span>
               Showing <strong className="font-bold text-[#17211A]">{filteredItems.length}</strong>{' '}
               {filteredItems.length === 1 ? 'item' : 'items'}
@@ -182,7 +182,7 @@ export default function ShopPage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-4 xl:grid-cols-5">
             {filteredItems.map((item, idx) => (
               <ProductCard key={getId(item)} item={item} highlighted={idx === 0 && collectionPill === 'all'} />
             ))}

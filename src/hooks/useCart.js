@@ -1,12 +1,14 @@
 import { useCallback, useMemo, useState } from 'react';
-import { BOX_CAPACITIES, COUPONS } from '../constants/config';
+import { BOX_CAPACITIES } from '../constants/config';
 import { calculateTotals, getBoxPrice, getCartCount, getCartSubtotal } from '../utils/pricing';
 import { getId } from '../utils/filters';
+import { validateCouponApi } from '../services/api';
 
 export function useCart() {
   const [cart, setCart] = useState([]);
   const [couponInput, setCouponInput] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const [appliedCouponDetails, setAppliedCouponDetails] = useState(null);
   const [couponError, setCouponError] = useState(null);
 
   const addToCart = useCallback((product, quantity = 1) => {
@@ -36,7 +38,11 @@ export function useCart() {
         tagline: items.map((c) => c.name.split(' ')[0]).join(', '),
         price: getBoxPrice(boxSize, frequency),
         qty: 1,
-        badge: 'Weekly Subscription'
+        badge: 'Weekly Subscription',
+        productType: 'subscriptionBox',
+        boxSize,
+        frequency,
+        productIds: items.map((item) => getId(item))
       }
     ]);
   }, []);
@@ -44,23 +50,27 @@ export function useCart() {
   const clearCart = useCallback(() => setCart([]), []);
 
   const applyCoupon = useCallback(
-    (override) => {
+    async (override) => {
       const code = (typeof override === 'string' ? override : couponInput).trim().toUpperCase();
-      if (COUPONS[code]) {
+      try {
+        const result = await validateCouponApi(code, getCartSubtotal(cart));
         setCouponInput(code);
         setAppliedCoupon(code);
+        setAppliedCouponDetails(result.data);
         setCouponError(null);
-      } else {
-        setCouponError('Invalid coupon code. Try HYD15 (15% off) or MORNING20 (20% off above ₹299).');
+      } catch (error) {
+        setCouponError(error.message);
+        setAppliedCoupon(null);
+        setAppliedCouponDetails(null);
       }
     },
-    [couponInput]
+    [couponInput, cart]
   );
 
   const totals = useMemo(() => {
     const subtotal = getCartSubtotal(cart);
-    return { subtotal, count: getCartCount(cart), ...calculateTotals(subtotal, appliedCoupon) };
-  }, [cart, appliedCoupon]);
+    return { subtotal, count: getCartCount(cart), ...calculateTotals(subtotal, appliedCouponDetails) };
+  }, [cart, appliedCouponDetails]);
 
   return {
     cart,
@@ -68,6 +78,7 @@ export function useCart() {
     couponInput,
     setCouponInput,
     appliedCoupon,
+    appliedCouponDetails,
     couponError,
     addToCart,
     updateQty,

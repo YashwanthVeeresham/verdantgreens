@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { X, User, Mail, Lock, Eye, EyeOff, Check, ArrowRight, Sprout } from 'lucide-react';
+import { X, User, Mail, Lock, Eye, EyeOff, Check, ArrowRight } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
-import { DEMO_PROFILE } from '../../constants/config';
-import logo from '../../../public/logo.svg';
 
 const EMPTY_FORM = { name: '', email: '', phone: '', password: '', remember: true };
 
@@ -10,17 +8,20 @@ const inputCls =
   'w-full h-11 rounded-xl border border-[#DCE6DF] bg-[#F8FBF9] pl-10 pr-3 text-sm text-[#152A1B] placeholder-[#9AAA9E] transition hover:border-[#B9D0BF] focus:border-[#2C6E49] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#2C6E49]/10';
 
 export default function LoginModal() {
-  const { isLoginOpen, setIsLoginOpen, signIn } = useStore();
+  const { isLoginOpen, setIsLoginOpen, authenticate } = useStore();
   const [mode, setMode] = useState('signin');
   const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
   const [successMsg, setSuccessMsg] = useState(null);
+  const [formError, setFormError] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
 
   // Clear the form whenever the modal closes.
   useEffect(() => {
     if (!isLoginOpen) {
       setForm(EMPTY_FORM);
       setSuccessMsg(null);
+      setFormError(null);
     }
   }, [isLoginOpen]);
 
@@ -42,16 +43,20 @@ export default function LoginModal() {
   const isSignup = mode === 'signup';
   const set = (patch) => setForm((f) => ({ ...f, ...patch }));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const next = signIn({ ...form, isNew: isSignup });
-    setSuccessMsg(isSignup ? 'Account created successfully!' : `Welcome back, ${next.name}!`);
-    setTimeout(() => setIsLoginOpen(false), 1200);
+    setSubmitting(true);
+    setFormError(null);
+    try {
+      const user = await authenticate({ name: form.name, identifier: form.email, password: form.password, remember: form.remember, isNew: isSignup });
+      setSuccessMsg(isSignup ? 'Account created successfully!' : `Welcome back, ${user.name}!`);
+      setTimeout(() => setIsLoginOpen(false), 900);
+    } catch (error) { setFormError(error.message); }
+    finally { setSubmitting(false); }
   };
 
   const handleIdentifier = (val) => {
-    if (/^\d+$/.test(val)) set({ phone: val, email: `${val}@verdant.local` });
-    else set({ email: val });
+    set({ email: val });
   };
 
   return (
@@ -66,7 +71,7 @@ export default function LoginModal() {
         onClick={(e) => e.stopPropagation()}
         className="vg-login-pop relative my-auto w-full max-w-md overflow-hidden rounded-3xl border border-[#E2EAE4] bg-white shadow-2xl"
       >
-        {/* Brand banner: same logo and wordmark as the header */}
+        {/* Brand banner */}
         <div className="relative overflow-hidden bg-gradient-to-br from-[#0F2D20] via-[#153B2B] to-[#2C6E49] px-8 pb-7 pt-8 text-center">
           <div
             aria-hidden="true"
@@ -85,13 +90,8 @@ export default function LoginModal() {
             <X size={18} aria-hidden="true" />
           </button>
 
-          <div className="relative flex flex-col items-center gap-3">
-            <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-white/10 p-2.5 text-[#98E59E] ring-1 ring-white/20">
-              <img src={logo} alt="" className="h-full w-full object-contain" />
-            </span>
-            <span className="font-serif text-2xl font-bold tracking-tight text-white">
-              Verdant<span className="text-[#98E59E]">Greens</span>
-            </span>
+          <div className="relative flex justify-center">
+              <img src="/primary%20logo.svg" alt="Verdant Greens" className="h-20 w-auto max-w-full object-contain brightness-0 invert" />
           </div>
         </div>
 
@@ -139,13 +139,17 @@ export default function LoginModal() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+          {formError && <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700">{formError}</p>}
+
+          <form onSubmit={handleSubmit} autoComplete="on" className="space-y-4 text-xs">
             {isSignup && (
               <Field icon={User} label="Full Name">
                 <input
                   type="text"
                   required
+                  minLength={isSignup ? 2 : undefined}
                   placeholder="e.g. Sravan Kumar"
+                  autoComplete="name"
                   value={form.name}
                   onChange={(e) => set({ name: e.target.value })}
                   className={inputCls}
@@ -158,6 +162,7 @@ export default function LoginModal() {
                 type="text"
                 required
                 placeholder="name@example.com or 9876543210"
+                autoComplete="username"
                 value={form.email}
                 onChange={(e) => handleIdentifier(e.target.value)}
                 className={inputCls}
@@ -167,22 +172,14 @@ export default function LoginModal() {
             <Field
               icon={Lock}
               label="Password"
-              aside={
-                !isSignup && (
-                  <button
-                    type="button"
-                    onClick={() => alert('Password reset link sent to your registered WhatsApp/Email!')}
-                    className="text-[10px] font-bold text-[#2C6E49] hover:underline"
-                  >
-                    Forgot?
-                  </button>
-                )
-              }
+              aside={null}
             >
               <input
                 type={showPassword ? 'text' : 'password'}
                 required
+                minLength={isSignup ? 10 : undefined}
                 placeholder="••••••••"
+                autoComplete={isSignup ? 'new-password' : 'current-password'}
                 value={form.password}
                 onChange={(e) => set({ password: e.target.value })}
                 className={`${inputCls} pr-11`}
@@ -197,7 +194,7 @@ export default function LoginModal() {
               </button>
             </Field>
 
-            <label className="flex cursor-pointer items-center gap-2 pt-1 text-[11px] text-[#5C6E5F]">
+            <label className="flex cursor-pointer items-center gap-2 pt-1 text-xs text-[#5C6E5F]">
               <input
                 type="checkbox"
                 checked={form.remember}
@@ -209,23 +206,14 @@ export default function LoginModal() {
 
             <button
               type="submit"
+              disabled={submitting}
               className="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-[#153B2B] py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_12px_28px_-12px_rgba(21,59,43,0.7)] transition hover:bg-[#234F3C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49] focus-visible:ring-offset-2 active:scale-[0.99]"
             >
-              <span>{isSignup ? 'Complete Registration' : 'Sign In to Account'}</span>
+              <span>{submitting ? 'Please wait…' : isSignup ? 'Complete Registration' : 'Sign In to Account'}</span>
               <ArrowRight size={14} aria-hidden="true" />
             </button>
           </form>
 
-          <div className="mt-6 border-t border-[#F0F4F1] pt-4 text-center">
-            <button
-              type="button"
-              onClick={() => setForm({ ...DEMO_PROFILE, password: 'password123', remember: true })}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#F1F6F2] px-3.5 py-1.5 text-[11px] font-semibold text-[#4B5F50] transition hover:bg-[#EAF5EC] hover:text-[#2C6E49]"
-            >
-              <Sprout size={13} aria-hidden="true" />
-              Auto-fill demo customer details
-            </button>
-          </div>
         </div>
       </div>
 
@@ -241,15 +229,18 @@ export default function LoginModal() {
 }
 
 function Field({ icon: Icon, label, aside, children }) {
+  const generatedId = React.useId();
+  const id = React.isValidElement(children) && children.props.id ? children.props.id : generatedId;
+  const control = React.isValidElement(children) ? React.cloneElement(children, { id }) : children;
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between">
-        <label className="text-[11px] font-bold uppercase tracking-wide text-[#4B5F50]">{label}</label>
+        <label htmlFor={id} className="text-xs font-bold uppercase tracking-wide text-[#4B5F50]">{label}</label>
         {aside}
       </div>
       <div className="relative flex items-center">
         <Icon size={15} aria-hidden="true" className="pointer-events-none absolute left-3.5 text-[#2C6E49]" />
-        {children}
+        {control}
       </div>
     </div>
   );

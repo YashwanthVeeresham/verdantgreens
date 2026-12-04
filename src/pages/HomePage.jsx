@@ -40,7 +40,7 @@ export default function HomePage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#285935]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#285935]">
               <Sparkles size={12} aria-hidden="true" />
               Curated Morning Selection
             </span>

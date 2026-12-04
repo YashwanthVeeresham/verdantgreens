@@ -3,6 +3,7 @@ import { ShoppingBag } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { unsplash } from '../../utils/unsplash';
 import { PHOTO } from '../../data/products';
+import ResilientImage from '../ui/ResilientImage';
 
 export default function CtaBanner() {
   const { setIsCartOpen, setActiveTab } = useStore();
@@ -36,7 +37,7 @@ export default function CtaBanner() {
       </div>
 
       <div className="w-60 sm:w-72 shrink-0">
-        <img
+        <ResilientImage
           src={unsplash(PHOTO.A, 700)}
           alt="Fresh Harvest Basket"
           className="w-full h-40 object-cover rounded-2xl border-4 border-white shadow-md"

@@ -52,7 +52,7 @@ export default function ReviewsSection() {
               </div>
               <div>
                 <p className="font-bold text-xs text-white">{featured.name}</p>
-                <p className="text-[11px] text-[#B8F5B1]">
+                <p className="text-xs text-[#B8F5B1]">
                   {featured.locality} • {featured.role}
                 </p>
               </div>
@@ -67,7 +67,7 @@ export default function ReviewsSection() {
               <span className="font-serif text-3xl font-bold text-[#153B2B]">4.9</span>
               <div>
                 <StarRating value={5} />
-                <p className="text-[11px] text-[#4C6553] font-semibold">480+ Hyderabad morning deliveries</p>
+                <p className="text-xs text-[#4C6553] font-semibold">480+ Hyderabad morning deliveries</p>
               </div>
             </div>
           </div>
@@ -78,7 +78,7 @@ export default function ReviewsSection() {
             ].map(([value, label]) => (
               <div key={label} className="bg-white px-3 py-2 rounded-2xl">
                 <p className="font-serif text-base font-bold text-[#153B2B]">{value}</p>
-                <p className="text-[9px] text-[#687A6D] font-bold uppercase">{label}</p>
+                <p className="text-[10px] leading-normal text-[#687A6D] font-bold uppercase">{label}</p>
               </div>
             ))}
           </div>
@@ -96,7 +96,7 @@ export default function ReviewsSection() {
               </div>
               <p className="text-xs text-[#2C3E31] leading-relaxed">&ldquo;{rev.comment}&rdquo;</p>
             </div>
-            <div className="pt-3 mt-3 border-t border-[#F0F4F1] flex items-center justify-between text-[11px]">
+            <div className="pt-3 mt-3 border-t border-[#F0F4F1] flex items-center justify-between text-xs">
               <span className="font-bold text-[#152A1B]">{rev.name}</span>
               <span className="text-[#687A6D]">{rev.locality}</span>
             </div>

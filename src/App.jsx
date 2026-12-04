@@ -16,17 +16,7 @@ import OrdersPage from './pages/OrdersPage';
 import ProfilePage from './pages/ProfilePage';
 import AboutUs from './components/home/AboutUs';
 import { waLink, WHATSAPP_ICON_PATH } from './constants/config';
-
-const PAGES = {
-  home: HomePage,
-  shop: ShopPage,
-  'box-builder': BoxBuilderPage,
-  health: HealthPage,
-  farm: FarmPage,
-  orders: OrdersPage,
-  profile: ProfilePage,
-  about: AboutUs
-};
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
 // Microgreen seedling drawn in a 24x24 box: thin stem, two round seed leaves and a tiny top leaf
 function sprout(color, stem = '#7CC98A') {
@@ -99,6 +89,7 @@ const FOLIAGE = [
 ];
 
 function WhatsAppButton() {
+
   return (
     <a
       href={waLink('Hi Verdant Greens! I have a question about your microgreens & sprout bowls.')}
@@ -146,14 +137,11 @@ function ScrollToTopButton() {
 
 function AppShell() {
   const { activeTab, setActiveTab, apiError } = useStore();
-  const Page = PAGES[activeTab] || HomePage;
 
   const firstRender = useRef(true);
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
-      // Start on Home (the store's default tab is 'shop')
-      if (activeTab === 'shop') setActiveTab('home');
       return undefined;
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -280,7 +268,17 @@ function AppShell() {
             <span>{apiError}</span>
           </div>
         )}
-        <Page />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/shop" element={<ShopPage />} />
+          <Route path="/box-builder" element={<BoxBuilderPage />} />
+          <Route path="/health" element={<HealthPage />} />
+          <Route path="/farm" element={<FarmPage />} />
+          <Route path="/orders" element={<OrdersPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/about" element={<AboutUs />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
       <Footer />
@@ -297,8 +295,8 @@ function AppShell() {
 
 export default function App() {
   return (
-    <StoreProvider>
-      <AppShell />
-    </StoreProvider>
+    <BrowserRouter>
+      <StoreProvider><AppShell /></StoreProvider>
+    </BrowserRouter>
   );
 }

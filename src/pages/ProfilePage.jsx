@@ -19,19 +19,22 @@ import { LOCALITIES } from '../constants/config';
 
 const inputCls =
   'w-full h-11 pl-10 pr-3 rounded-xl border border-[#DCE6DF] bg-[#F8FBF9] text-sm text-[#152A1B] placeholder-[#9AAA9E] transition hover:border-[#B9D0BF] focus:outline-none focus:border-[#2C6E49] focus:bg-white focus:ring-4 focus:ring-[#2C6E49]/10';
-const labelCls = 'mb-1.5 block text-[11px] font-bold uppercase tracking-wide text-[#4B5F50]';
+const labelCls = 'mb-1.5 block text-xs font-bold uppercase tracking-wide text-[#4B5F50]';
 
 function Field({ label, icon: Icon, select = false, children }) {
+  const generatedId = React.useId();
+  const id = React.isValidElement(children) && children.props.id ? children.props.id : generatedId;
+  const control = React.isValidElement(children) ? React.cloneElement(children, { id }) : children;
   return (
     <div>
-      <label className={labelCls}>{label}</label>
+      <label htmlFor={id} className={labelCls}>{label}</label>
       <div className="relative">
         <Icon
           size={16}
           aria-hidden="true"
           className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#2C6E49]"
         />
-        {children}
+        {control}
         {select && (
           <ChevronDown
             size={16}
@@ -52,14 +55,14 @@ function SectionTitle({ icon: Icon, title, hint }) {
       </span>
       <div>
         <h4 className="font-serif text-base font-bold text-[#152A1B]">{title}</h4>
-        <p className="text-[11px] text-[#7A8C7E]">{hint}</p>
+        <p className="text-xs text-[#7A8C7E]">{hint}</p>
       </div>
     </div>
   );
 }
 
 export default function ProfilePage() {
-  const { profile, updateProfile, saveProfile, savedFeedback, setIsLoginOpen, orders } = useStore();
+  const { profile, updateProfile, changeLocality, saveProfile, savedFeedback, saveError, setIsLoginOpen, orders } = useStore();
   const text = (key, extra = {}) => ({
     value: profile[key],
     onChange: (e) => updateProfile({ [key]: e.target.value }),
@@ -108,6 +111,7 @@ export default function ProfilePage() {
           <span>Profile details saved! Your checkout form will now automatically use this delivery address.</span>
         </div>
       )}
+      {saveError && <p role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">{saveError}</p>}
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {/* Profile card */}
@@ -122,7 +126,7 @@ export default function ProfilePage() {
               <p className="break-all text-xs text-[#5C6E5F]">{profile.email}</p>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#CDE5D4] bg-[#EAF5EC] px-3 py-1.5 text-[11px] font-bold text-[#2C6E49]">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#CDE5D4] bg-[#EAF5EC] px-3 py-1.5 text-xs font-bold text-[#2C6E49]">
               <Shield size={13} aria-hidden="true" />
               <span>Verified Hydro-Club Member</span>
             </div>
@@ -160,14 +164,14 @@ export default function ProfilePage() {
               <SectionTitle icon={User} title="Personal details" hint="How we reach you about your harvest" />
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field label="Full Name" icon={User}>
-                  <input type="text" required {...text('name')} />
+                  <input type="text" required minLength={2} maxLength={100} autoComplete="name" {...text('name')} />
                 </Field>
                 <Field label="Phone (WhatsApp Order Tracking)" icon={Phone}>
-                  <input type="tel" required {...text('phone')} />
+                  <input type="tel" required pattern="\+?[0-9\s()-]{10,20}" autoComplete="tel" {...text('phone')} />
                 </Field>
               </div>
               <Field label="Email Address" icon={Mail}>
-                <input type="email" required {...text('email')} />
+                <input type="email" {...text('email')} />
               </Field>
             </section>
 
@@ -175,7 +179,12 @@ export default function ProfilePage() {
               <SectionTitle icon={MapPin} title="Delivery address" hint="Used automatically at checkout" />
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field label="Hyderabad Delivery Locality" icon={MapPin} select>
-                  <select {...text('locality', { className: `${inputCls} appearance-none font-medium` })}>
+                  <select
+                    id="profile-locality"
+                    value={profile.locality}
+                    onChange={(e) => changeLocality(e.target.value)}
+                    className={`${inputCls} appearance-none font-medium`}
+                  >
                     {LOCALITIES.map((loc) => (
                       <option key={loc} value={loc}>
                         {loc}
@@ -184,11 +193,11 @@ export default function ProfilePage() {
                   </select>
                 </Field>
                 <Field label="Pincode" icon={MapPin}>
-                  <input type="text" required {...text('pincode')} />
+                  <input type="text" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} {...text('pincode')} />
                 </Field>
               </div>
               <Field label="Street Address / Society & Flat No." icon={Home}>
-                <input type="text" required {...text('street')} />
+                <input type="text" required minLength={5} maxLength={250} autoComplete="street-address" {...text('street')} />
               </Field>
             </section>
 

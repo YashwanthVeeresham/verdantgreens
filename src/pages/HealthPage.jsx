@@ -11,6 +11,7 @@ import { useStore } from '../context/StoreContext';
 import { HEALTH_GOALS } from '../data/products';
 import { getProductImage } from '../utils/images';
 import { getId } from '../utils/filters';
+import ResilientImage from '../components/ui/ResilientImage';
 
 export default function HealthPage() {
   const { products, addToCart, setSelectedProduct, selectedLocality, setActiveTab, setIsCartOpen } = useStore();
@@ -141,7 +142,7 @@ export default function HealthPage() {
 
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#285935]">
+                <h3 className="text-xs font-bold uppercase tracking-widest text-[#285935]">
                   Recommended Bowls &amp; Greens ({recommendedProducts.length})
                 </h3>
                 <button
@@ -172,7 +173,7 @@ export default function HealthPage() {
                       className="group flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-white/85 bg-white/80 p-3.5 shadow-2xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2C6E49]/40 hover:bg-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E462A]"
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <img
+                        <ResilientImage
                           src={getProductImage(prod)}
                           alt={prod.name}
                           className="h-14 w-14 shrink-0 rounded-xl border border-white/80 bg-[#EBF3E8] object-cover transition-transform duration-300 group-hover:scale-105"
@@ -182,7 +183,7 @@ export default function HealthPage() {
                             {prod.name}
                           </p>
                           {prod.regional && (
-                            <p className="truncate text-[11px] font-semibold text-[#285935]">{prod.regional}</p>
+                            <p className="truncate text-xs font-semibold text-[#285935]">{prod.regional}</p>
                           )}
                           <p className="mt-0.5 text-xs font-extrabold text-[#1E462A]">₹{prod.price}</p>
                         </div>
@@ -218,7 +219,7 @@ export default function HealthPage() {
                 </span>
                 <div>
                   <h3 className="font-serif text-lg font-bold leading-tight">Goal Protocol</h3>
-                  <p className="text-[11px] font-medium text-[#5C6C60]">{goal.title}</p>
+                  <p className="text-xs font-medium text-[#5C6C60]">{goal.title}</p>
                 </div>
               </div>
               <span className="rounded-full bg-[#E3F0E1] px-2.5 py-1 text-[10px] font-extrabold text-[#1E462A]">
@@ -233,7 +234,7 @@ export default function HealthPage() {
                   className="flex items-center justify-between gap-2 rounded-2xl border border-white/85 bg-white/75 px-3 py-2 text-xs"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <img
+                    <ResilientImage
                       src={getProductImage(item)}
                       alt=""
                       className="h-8 w-8 shrink-0 rounded-lg object-cover"

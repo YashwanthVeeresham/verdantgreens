@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   ArrowRight,
   ChevronDown,
@@ -15,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { unsplash as u } from '../../utils/unsplash';
+import ResilientImage from '../ui/ResilientImage';
 
 const IMG = {
   trays: '1648128774225-b7cf04eb94c6',
@@ -33,14 +33,10 @@ const IMG = {
 const GROWTH_IMAGES = [IMG.beans, IMG.sproutsClose, IMG.trays, IMG.amaranth];
 
 function Img({ id, w, alt, className = '' }) {
-  const [failed, setFailed] = React.useState(false);
-  if (failed) return <div role="img" aria-label={alt} className={`bg-[#EAF5EC] ${className}`} />;
   return (
-    <img
+    <ResilientImage
       src={u(id, w)}
       alt={alt}
-      loading="lazy"
-      onError={() => setFailed(true)}
       className={`object-cover ${className}`}
     />
   );
@@ -162,7 +158,7 @@ const FAQS = [
 function SectionHeading({ eyebrow, title, text, center = true }) {
   return (
     <div className={center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
-      <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#2C6E49]">{eyebrow}</span>
+      <span className="text-xs font-bold uppercase tracking-widest text-[#2C6E49]">{eyebrow}</span>
       <h2 className="mt-2 font-serif text-2xl font-bold text-[#17211A] sm:text-4xl">{title}</h2>
       {text && <p className="mt-3 text-sm leading-relaxed text-[#4D5C51] sm:text-base">{text}</p>}
     </div>
@@ -410,7 +406,7 @@ export default function AboutUs() {
                 />
               </div>
               <div className="flex w-full flex-1 flex-col items-start p-6">
-                <span className="rounded-full bg-[#E3F0E1] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#285935]">
+                <span className="rounded-full bg-[#E3F0E1] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#285935]">
                   {r.tag}
                 </span>
                 <h3 className="mt-4 font-serif text-xl font-bold text-[#17211A]">{r.title}</h3>

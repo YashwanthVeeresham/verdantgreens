@@ -8,7 +8,7 @@ const VARIANTS = {
 
 export default function ArrowButton({ children, onClick, variant = 'dark', size = 'md', className = '' }) {
   const v = VARIANTS[variant] || VARIANTS.dark;
-  const sizing = size === 'sm' ? 'pl-4 pr-1.5 py-1.5 text-[11px]' : 'pl-4 pr-1.5 py-1.5 text-xs';
+  const sizing = size === 'sm' ? 'pl-4 pr-1.5 py-1.5 text-xs' : 'pl-4 pr-1.5 py-1.5 text-xs';
   return (
     <button
       type="button"

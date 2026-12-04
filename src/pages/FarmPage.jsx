@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { GROWTH_STAGES } from '../data/products';
+import ResilientImage from '../components/ui/ResilientImage';
 
 function GlassStepCard({ step, title, subtitle, rightSlot, children }) {
   return (
@@ -155,7 +156,7 @@ export default function FarmPage() {
                       </span>
                       <div>
                         <p className="font-serif text-sm font-bold">{s.tab}</p>
-                        <p className={`text-[11px] ${active ? 'text-[#D8F8DC]' : 'text-[#5C6C60]'}`}>
+                        <p className={`text-xs ${active ? 'text-[#D8F8DC]' : 'text-[#5C6C60]'}`}>
                           {s.title}
                         </p>
                       </div>
@@ -174,7 +175,7 @@ export default function FarmPage() {
           >
             <div className="space-y-5">
               <div className="relative h-64 w-full overflow-hidden rounded-3xl border-4 border-white/90 bg-[#EBF3E8] shadow-sm sm:h-80">
-                <img
+                <ResilientImage
                   src={stage.image}
                   alt={stage.alt}
                   className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
@@ -194,7 +195,7 @@ export default function FarmPage() {
                       key={label}
                       className="rounded-2xl border border-white/85 bg-white/75 p-4 text-center shadow-2xs backdrop-blur-md"
                     >
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5C6C60]">{label}</p>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#5C6C60]">{label}</p>
                       <p className="mt-1 font-serif text-base font-extrabold text-[#1E462A] sm:text-lg">{value}</p>
                     </div>
                   ))}
@@ -214,7 +215,7 @@ export default function FarmPage() {
                 </span>
                 <div>
                   <h3 className="font-serif text-lg font-bold leading-tight">{stage.tab}</h3>
-                  <p className="text-[11px] font-medium text-[#5C6C60]">Growth Snapshot</p>
+                  <p className="text-xs font-medium text-[#5C6C60]">Growth Snapshot</p>
                 </div>
               </div>
               <span className="rounded-full bg-[#E3F0E1] px-2.5 py-1 text-[10px] font-extrabold text-[#1E462A]">

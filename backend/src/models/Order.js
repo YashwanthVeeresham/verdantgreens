@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 
 const orderItemSchema = new mongoose.Schema({
   product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product' },
+  productIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Product' }],
   name: { type: String, required: true },
   price: { type: Number, required: true },
   qty: { type: Number, required: true, min: 1 },
@@ -9,6 +10,7 @@ const orderItemSchema = new mongoose.Schema({
 
 const orderSchema = new mongoose.Schema(
   {
+    customerId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     customer: {
       name: { type: String, required: true },
       phone: { type: String, required: true },
@@ -35,7 +37,7 @@ const orderSchema = new mongoose.Schema(
     items: [orderItemSchema],
     deliverySlot: {
       type: String,
-      enum: ['morning_6_30_to_9_00', 'evening_5_00_to_7_00'],
+      enum: ['morning_6_30_to_9_00', 'afternoon_12_00_to_2_00', 'evening_5_00_to_7_00'],
       default: 'morning_6_30_to_9_00',
     },
     subtotal: { type: Number, required: true },

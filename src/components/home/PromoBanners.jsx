@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { unsplash } from '../../utils/unsplash';
 import { PHOTO } from '../../data/products';
+import ResilientImage from '../ui/ResilientImage';
 
 function PromoCard({ theme, eyebrow, title, text, cta, ctaClass, chipClass, img, alt, onClick }) {
   return (
@@ -10,11 +11,11 @@ function PromoCard({ theme, eyebrow, title, text, cta, ctaClass, chipClass, img,
       <div className="space-y-2">
         <span className={`text-[10px] font-bold uppercase tracking-wider ${eyebrow.cls}`}>{eyebrow.text}</span>
         <h3 className="font-serif text-lg font-bold leading-snug">{title}</h3>
-        <p className={`text-[11px] ${text.cls}`}>{text.node}</p>
+        <p className={`text-xs ${text.cls}`}>{text.node}</p>
         <button
           type="button"
           onClick={onClick}
-          className={`inline-flex items-center space-x-2 pl-4 pr-1.5 py-1.5 rounded-full text-white text-[11px] font-bold ${ctaClass}`}
+          className={`inline-flex items-center space-x-2 pl-4 pr-1.5 py-1.5 rounded-full text-white text-xs font-bold ${ctaClass}`}
         >
           <span>{cta}</span>
           <span className={`w-5 h-5 rounded-full bg-white flex items-center justify-center ${chipClass}`}>
@@ -22,7 +23,7 @@ function PromoCard({ theme, eyebrow, title, text, cta, ctaClass, chipClass, img,
           </span>
         </button>
       </div>
-      <img src={img} alt={alt} className="w-24 h-24 rounded-2xl object-cover shrink-0 border-2 border-white/25 shadow-md" />
+      <ResilientImage src={img} alt={alt} className="w-24 h-24 rounded-2xl object-cover shrink-0 border-2 border-white/25 shadow-md" />
     </div>
   );
 }
