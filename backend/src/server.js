@@ -35,6 +35,7 @@ app.use(helmet());
 app.use(cors({
   origin(origin, callback) {
     if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    console.warn('CORS blocked:', { origin, allowedOrigins });
     const err = new Error('Origin not allowed');
     err.status = 403;
     return callback(err);
