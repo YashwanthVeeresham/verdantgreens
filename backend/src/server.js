@@ -25,13 +25,22 @@ if (invalid.length) {
 }
 
 const app = express();
-const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173').split(',').map((origin) => origin.trim());
+const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 app.disable('x-powered-by');
 app.use(helmet());
-app.use(cors({ origin(origin, callback) {
-  if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-  return callback(new Error('Origin not allowed'));
-}, credentials: true }));
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    const err = new Error('Origin not allowed');
+    err.status = 403;
+    return callback(err);
+  },
+  credentials: true
+}));
 app.use(express.json({ limit: '32kb' }));
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 
@@ -40,13 +49,18 @@ app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/delivery', deliveryRoutes);
+
 app.use((err, _req, res, _next) => {
-  console.error('Request failed:', err.message);
-  res.status(err.status || 500).json({ success: false, message: err.status ? err.message : 'Internal server error' });
+  console.error('Request failed:', err.stack || err.message);
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.status ? err.message : 'Internal server error'
+  });
 });
 
 const port = Number(process.env.PORT || 5000);
-connectDB().then(() => app.listen(port, '0.0.0.0', () => console.log(`Verdant API listening on port ${port}`)))
+connectDB()
+  .then(() => app.listen(port, '0.0.0.0', () => console.log(`Verdant API listening on port ${port}`)))
   .catch((error) => {
     const message = String(error?.message || 'Unknown database error').replace(/mongodb(?:\+srv)?:\/\/[^\s'"`]+/gi, '[redacted MongoDB connection string]');
     console.error('Database connection failed:', message);
