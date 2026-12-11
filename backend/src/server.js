@@ -69,11 +69,14 @@ const app = express();
 
 app.disable('x-powered-by');
 
+
 // ==========================================
 // 3. CORS CONFIGURATION
 // ==========================================
 
 const defaultOrigins = [
+  'https://verdantnaturalfarms.com',
+  'https://www.verdantnaturalfarms.com',
   'http://localhost:5173',
 ];
 
@@ -124,6 +127,7 @@ app.use(
     optionsSuccessStatus: 204,
   })
 );
+
 
 // ==========================================
 // 4. SECURITY & MIDDLEWARE
