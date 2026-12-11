@@ -91,7 +91,14 @@ export default function LoginModal() {
           </button>
 
           <div className="relative flex justify-center">
-              <img src="/primary%20logo.svg" alt="Verdant Greens" className="h-20 w-auto max-w-full object-contain brightness-0 invert" />
+            <img
+              src="/logo.svg"
+              alt="Verdant Greens"
+              className="h-24 w-auto max-w-[320px] object-contain"
+              onError={(e) => {
+                console.error("Logo failed to load:", e.currentTarget.src);
+              }}
+            />
           </div>
         </div>
 
@@ -118,9 +125,8 @@ export default function LoginModal() {
                 role="tab"
                 aria-selected={mode === id}
                 onClick={() => setMode(id)}
-                className={`flex-1 rounded-full py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49] ${
-                  mode === id ? 'bg-[#153B2B] text-white shadow' : 'text-[#6C7D6E] hover:text-[#152A1B]'
-                }`}
+                className={`flex-1 rounded-full py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C6E49] ${mode === id ? 'bg-[#153B2B] text-white shadow' : 'text-[#6C7D6E] hover:text-[#152A1B]'
+                  }`}
               >
                 {label}
               </button>

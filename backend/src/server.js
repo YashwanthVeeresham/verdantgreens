@@ -11,7 +11,12 @@ import orderRoutes from './routes/orderRoutes.js';
 import deliveryRoutes from './routes/deliveryRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 
+// ==========================================
+// 1. REQUIRED ENVIRONMENT VALIDATION
+// ==========================================
+
 const required = ['MONGO_URI', 'APP_SESSION_SECRET'];
+
 const missing = required.filter((key) => !process.env[key]);
 const invalid = [];
 
@@ -52,10 +57,22 @@ if (invalid.length) {
   process.exit(1);
 }
 
+// ==========================================
+// 2. EXPRESS APPLICATION
+// ==========================================
+
 const app = express();
 
+app.disable('x-powered-by');
+
+// ==========================================
+// 3. CORS CONFIGURATION
+// ==========================================
+
+// Add your actual Hostinger frontend domain
+// in Hostinger Environment Variables: CORS_ORIGINS
+
 const defaultOrigins = [
-  'https://verdantgreens.onrender.com',
   'http://localhost:5173',
 ];
 
@@ -63,50 +80,95 @@ const allowedOrigins = (
   process.env.CORS_ORIGINS || defaultOrigins.join(',')
 )
   .split(',')
-  .map((origin) => origin.trim().replace(/\/$/, ''))
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
-app.disable('x-powered-by');
-
-// CORS must run before API routes.
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ''))) {
+      // Allow requests without an Origin header,
+      // such as server-to-server and health checks.
+      if (!origin) {
         return callback(null, true);
       }
+
+      const normalizedOrigin = origin.replace(/\/+$/, '');
+
+      if (allowedOrigins.includes(normalizedOrigin)) {
+        return callback(null, true);
+      }
+
+      console.warn('Blocked CORS origin:', origin);
 
       const error = new Error('Origin not allowed by CORS');
       error.status = 403;
 
       return callback(error);
     },
+
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+
+    methods: [
+      'GET',
+      'POST',
+      'PUT',
+      'PATCH',
+      'DELETE',
+      'OPTIONS',
+    ],
+
+    allowedHeaders: [
+      'Content-Type',
+      'Authorization',
+    ],
+
     optionsSuccessStatus: 204,
   })
 );
+
+// ==========================================
+// 4. SECURITY & MIDDLEWARE
+// ==========================================
 
 app.use(helmet());
 
 app.use(express.json({ limit: '32kb' }));
 
 app.use(
-  morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev')
+  morgan(
+    process.env.NODE_ENV === 'production'
+      ? 'combined'
+      : 'dev'
+  )
 );
 
+// ==========================================
+// 5. HEALTH CHECK
+// ==========================================
+
 app.get('/api/health', (_req, res) => {
-  res.json({ success: true });
+  res.status(200).json({
+    success: true,
+    message: 'Verdant Greens API is running',
+  });
 });
 
-// API routes
+// ==========================================
+// 6. API ROUTES
+// ==========================================
+
 app.use('/api/auth', authRoutes);
+
 app.use('/api/products', productRoutes);
+
 app.use('/api/orders', orderRoutes);
+
 app.use('/api/delivery', deliveryRoutes);
 
-// Global error handler
+// ==========================================
+// 7. GLOBAL ERROR HANDLER
+// ==========================================
+
 app.use((err, _req, res, _next) => {
   console.error('Request failed:', err.message);
 
@@ -123,13 +185,21 @@ app.use((err, _req, res, _next) => {
   });
 });
 
+// ==========================================
+// 8. START SERVER
+// ==========================================
+
 const port = Number(process.env.PORT || 5000);
 
 connectDB()
   .then(() => {
     app.listen(port, '0.0.0.0', () => {
       console.log(`Verdant API listening on port ${port}`);
-      console.log('Allowed frontend origins:', allowedOrigins);
+
+      console.log(
+        'Allowed frontend origins:',
+        allowedOrigins
+      );
     });
   })
   .catch((error) => {
@@ -141,6 +211,7 @@ connectDB()
     );
 
     console.error('Database connection failed:', message);
+
     process.exit(1);
   });
 

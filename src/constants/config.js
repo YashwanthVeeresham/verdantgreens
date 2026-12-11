@@ -1,5 +1,8 @@
 // Change this (or read it from your bundler's env) for staging/production.
-export const API_BASE_URL = import.meta.env?.VITE_API_URL || 'http://localhost:5000/api';
+// API URL for local development and production
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+).replace(/\/+$/, '');
 
 export const PROFILE_STORAGE_KEY = 'verdant_user_profile';
 
