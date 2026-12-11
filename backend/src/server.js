@@ -68,7 +68,7 @@ if (invalid.length) {
 const app = express();
 
 app.disable('x-powered-by');
-
+app.set('trust proxy', 1);
 
 // ==========================================
 // 3. CORS CONFIGURATION
@@ -128,7 +128,6 @@ app.use(
   })
 );
 
-
 // ==========================================
 // 4. SECURITY & MIDDLEWARE
 // ==========================================
@@ -170,7 +169,7 @@ app.use('/api/delivery', deliveryRoutes);
 // ==========================================
 
 app.use((err, _req, res, _next) => {
-  console.error('Request failed:', err.message);
+  console.error('Request failed:', err.stack || err.message);
 
   const status = err.status || err.statusCode || 500;
 
