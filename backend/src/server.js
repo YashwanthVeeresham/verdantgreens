@@ -1,4 +1,3 @@
-
 import './config/loadEnv.js';
 import express from 'express';
 import cors from 'cors';
@@ -15,14 +14,19 @@ import authRoutes from './routes/authRoutes.js';
 // 1. REQUIRED ENVIRONMENT VALIDATION
 // ==========================================
 
-const required = ['MONGO_URI', 'APP_SESSION_SECRET'];
+const mongoUri = process.env.MONGO_URI || process.env.MONGODB_URI;
+const requiredKeys = ['APP_SESSION_SECRET'];
+const missing = requiredKeys.filter((key) => !process.env[key]);
 
-const missing = required.filter((key) => !process.env[key]);
+if (!mongoUri) {
+  missing.push('MONGO_URI');
+}
+
 const invalid = [];
 
 if (
-  process.env.MONGO_URI &&
-  /YOUR_DATABASE_PASSWORD|replace-with-/i.test(process.env.MONGO_URI)
+  mongoUri &&
+  /YOUR_DATABASE_PASSWORD|replace-with-/i.test(mongoUri)
 ) {
   invalid.push('MONGO_URI');
 }
@@ -69,9 +73,6 @@ app.disable('x-powered-by');
 // 3. CORS CONFIGURATION
 // ==========================================
 
-// Add your actual Hostinger frontend domain
-// in Hostinger Environment Variables: CORS_ORIGINS
-
 const defaultOrigins = [
   'http://localhost:5173',
 ];
@@ -86,8 +87,6 @@ const allowedOrigins = (
 app.use(
   cors({
     origin(origin, callback) {
-      // Allow requests without an Origin header,
-      // such as server-to-server and health checks.
       if (!origin) {
         return callback(null, true);
       }
@@ -158,11 +157,8 @@ app.get('/api/health', (_req, res) => {
 // ==========================================
 
 app.use('/api/auth', authRoutes);
-
 app.use('/api/products', productRoutes);
-
 app.use('/api/orders', orderRoutes);
-
 app.use('/api/delivery', deliveryRoutes);
 
 // ==========================================
@@ -195,11 +191,7 @@ connectDB()
   .then(() => {
     app.listen(port, '0.0.0.0', () => {
       console.log(`Verdant API listening on port ${port}`);
-
-      console.log(
-        'Allowed frontend origins:',
-        allowedOrigins
-      );
+      console.log('Allowed frontend origins:', allowedOrigins);
     });
   })
   .catch((error) => {
@@ -211,7 +203,6 @@ connectDB()
     );
 
     console.error('Database connection failed:', message);
-
     process.exit(1);
   });
 

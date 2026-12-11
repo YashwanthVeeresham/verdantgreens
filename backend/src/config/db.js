@@ -1,8 +1,30 @@
-import mongoose from 'mongoose';
+import { MongoClient } from 'mongodb';
 
-export const connectDB = async () => {
-  if (!process.env.MONGO_URI) throw new Error('MONGO_URI is required. Configure backend/.env from backend/.env.example.');
-  const conn = await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 10000 });
-  console.log(`MongoDB connected to ${conn.connection.name}`);
-  return conn;
-};
+const uri = process.env.MONGO_URI || process.env.MONGODB_URI;
+
+if (!uri) {
+  throw new Error('Missing MONGO_URI environment variable');
+}
+
+const client = new MongoClient(uri);
+let dbInstance = null;
+
+export async function connectDB() {
+  if (dbInstance) {
+    return dbInstance;
+  }
+
+  await client.connect();
+  dbInstance = client.db();
+  console.log('Connected to MongoDB:', dbInstance.databaseName);
+  return dbInstance;
+}
+
+export function getDB() {
+  if (!dbInstance) {
+    throw new Error('Database not initialized. Call connectDB() first.');
+  }
+  return dbInstance;
+}
+
+export default client;
