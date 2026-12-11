@@ -14,11 +14,40 @@ export const setSessionCookie = (res, userId, remember = true) => {
 
 export const clearSessionCookie = (res) => res.setHeader('Set-Cookie', `${cookieName}=; HttpOnly; ${cookiePolicy}; Path=/; Max-Age=0`);
 
+
+const normalizeOrigin = (origin) =>
+  String(origin || '')
+    .trim()
+    .replace(/\/+$/, '')
+    .toLowerCase();
+
+const trustedOrigins = (
+  process.env.CORS_ORIGINS ||
+  [
+    'https://verdantnaturalfarms.com',
+    'https://www.verdantnaturalfarms.com',
+    'http://localhost:5173',
+  ].join(',')
+)
+  .split(',')
+  .map(normalizeOrigin)
+  .filter(Boolean);
+
 export const requireTrustedOrigin = (req, res, next) => {
-  const origins = (process.env.CORS_ORIGINS || 'http://localhost:5173').split(',').map((origin) => origin.trim());
-  if (req.get('origin') && origins.includes(req.get('origin'))) return next();
-  return res.status(403).json({ success: false, message: 'Request origin is not allowed.' });
+  const requestOrigin = normalizeOrigin(req.get('origin'));
+
+  if (requestOrigin && trustedOrigins.includes(requestOrigin)) {
+    return next();
+  }
+
+  console.warn('Blocked trusted-origin request:', req.get('origin') || '(missing)');
+
+  return res.status(403).json({
+    success: false,
+    message: 'Request origin is not allowed.',
+  });
 };
+
 
 const unauthorized = (res, message, clearCookie = false) => {
   if (clearCookie) clearSessionCookie(res);
