@@ -13,6 +13,7 @@ import {
   User,
   X
 } from 'lucide-react';
+import logo from '../../../public/logo1.png';
 import { useStore } from '../../context/StoreContext';
 import { useClickOutside } from '../../hooks/useClickOutside';
 import { FREE_SHIPPING_THRESHOLD, LOCALITIES, TABS } from '../../constants/config';
@@ -349,15 +350,14 @@ export default function Header() {
             <button
               type="button"
               onClick={handleBrandClick}
-              aria-label="Verdant Greens home, scroll to top"
+              aria-label="Verdant Farms home, scroll to top"
               className="group relative z-10 flex min-w-0 select-none items-center justify-center gap-1 justify-self-center rounded-full px-0 py-1 transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E462A] sm:gap-2.5 sm:px-2.5"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1E462A] p-1.5 text-[#98E59E] shadow-xs ring-2 ring-[#E3F0E1] transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11 sm:p-2">
-                <img src="/logo.svg" alt="" className="h-full w-full object-contain" />
-              </span>
-              <span className="whitespace-nowrap font-serif text-sm font-bold leading-none tracking-tight text-[#1E462A] sm:text-xl xl:text-2xl">
-                Verdant<span className="text-[#3D8C52]">Greens</span>
-              </span>
+              <img
+                src={logo}
+                alt=""
+                className="h-9 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105 sm:h-12 xl:h-14"
+              />
             </button>
 
             {/* Right Zone: Search, Basket Pill, Profile Menu */}
@@ -423,10 +423,7 @@ export default function Header() {
                 onClear={clearSearch}
               />
               <div className="mb-3 flex justify-center border-b border-[#153B2B]/10 pb-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1E462A] p-2 text-[#98E59E]">
-                  <img src="/logo.svg" alt="" className="h-full w-full object-contain" />
-                </span>
-                <span className="font-serif text-lg font-bold text-[#1E462A]">Verdant<span className="text-[#3D8C52]">Greens</span></span>
+                <img src={logo} alt="Verdant Farms" className="h-14 w-auto object-contain" />
               </div>
               <ul className="space-y-1">
                 {TABS.map((tab) => {

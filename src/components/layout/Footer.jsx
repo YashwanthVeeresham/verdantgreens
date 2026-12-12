@@ -1,5 +1,5 @@
 import React from 'react';
-import logo from '../../../public/logo.svg';
+import logo from '../../../public/logo-light.png';
 import { ArrowUpRight, Clock, Leaf, Mail, MapPin, Sprout, Truck, Droplets } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 
@@ -14,7 +14,7 @@ const DELIVERY_AREAS = ['Gachibowli', 'Hitec City', 'Jubilee Hills', 'Banjara Hi
 
 function LinkList({ title, links }) {
   return (
-    <nav aria-label={title} className="md:col-span-2">
+    <nav aria-label={title} className="lg:col-span-2">
       <h3 className="text-xs font-semibold uppercase tracking-widest text-[#98E59E]">{title}</h3>
       <ul className="mt-4 space-y-2.5">
         {links.map(([label, onClick]) => (
@@ -46,7 +46,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[100rem] overflow-hidden rounded-[2rem] bg-[#0F2D20] text-white shadow-[0_24px_60px_-24px_rgba(15,45,32,0.45)]">
         {/* Trust strip */}
         <div className="border-b border-white/10">
-          <div className="grid grid-cols-2 gap-6 px-6 py-8 sm:px-10 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 px-6 py-8 sm:grid-cols-2 sm:px-10 lg:grid-cols-4">
             {TRUST_POINTS.map(({ icon: Icon, title, text }) => (
               <div key={title} className="flex items-start gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 text-[#98E59E] ring-1 ring-white/10">
@@ -62,13 +62,10 @@ export default function Footer() {
         </div>
 
         {/* Main grid */}
-        <div className="grid grid-cols-1 gap-10 px-6 py-14 sm:px-10 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <div className="flex items-center gap-3">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 p-2 text-[#98E59E] ring-1 ring-white/15"><img src={logo} alt="" className="h-full w-full object-contain" /></span>
-              <span className="font-serif text-xl font-bold text-white">Verdant<span className="text-[#98E59E]">Greens</span></span>
-            </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/65">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 px-6 py-14 sm:px-10 lg:grid-cols-12 lg:gap-x-10">
+          <div className="col-span-2 lg:col-span-4">
+            <img src={logo} alt="Verdant Farms – Pure. Fresh. Natural." width={1250} height={548} className="h-auto w-64 max-w-full" />
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
               Morning-harvested microgreens, germinated sprout bowls and living wheatgrass trays, grown
               locally and delivered to your door across Hyderabad.
             </p>
@@ -101,7 +98,7 @@ export default function Footer() {
             ]}
           />
 
-          <div className="md:col-span-4">
+          <div className="col-span-2 lg:col-span-4">
             <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#98E59E]">
               <MapPin size={13} aria-hidden="true" />
               Hyderabad delivery hubs
@@ -125,8 +122,8 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-white/10">
-          <div className="flex flex-col items-center justify-between gap-2 px-6 py-5 text-xs leading-relaxed text-white/70 sm:flex-row sm:px-10">
-            <p>© {new Date().getFullYear()} Verdant Greens. All rights reserved.</p>
+          <div className="flex flex-col items-center justify-between gap-2 px-6 py-5 text-xs leading-relaxed text-white/70 text-center sm:flex-row sm:px-10 sm:text-left">
+            <p>© {new Date().getFullYear()} Verdant Farms. All rights reserved.</p>
             <p>100% clean hydro-organic harvest · Grown in Hyderabad</p>
           </div>
         </div>
